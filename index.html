@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo English Lab · Inglés técnico para minería</title>
+<meta name="description" content="Practica inglés técnico con casos de geología, exploración, operación minera y procesamiento de cobre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient field instructor; clear, encouraging, exact.
+   IDEA: a field notebook beside a core tray: every term is a core cell that fills with color as it is learned.
+   PICTURE: hand-drawn technical plates (crystals, rock textures, fold and fault sections) on every card.
+   COLOUR and TYPE: deep chrysocolla teal ground, copper, slate-teal and hematite as the three category inks; Literata titles, Hanken Grotesk text.
+   LAYOUT: header with gauge and three core trays, mode row, chips, one large card; Reading in two columns on wide screens. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#17201f,#e5ecea);--mut:light-dark(#5a6765,#98a6a3);
+--pane:light-dark(#f0f4f3,#172124);--line:light-dark(#d6dfdd,#26353a);
+--teal:light-dark(#145f66,#58b4b0);--teal2:light-dark(#0f4a50,#a6dcd8);--tealbg:light-dark(#e3f1f0,#123034);
+--cu:#d9822b;--cuD:#b8681a;--m:#e0913a;--r:#3aa6a0;--s:#d4604c;
+--ok:light-dark(#1f7a4d,#5fc98f);--okbg:light-dark(#e2f4ea,#123020);
+--bad:light-dark(#b3352a,#f08a7e);--badbg:light-dark(#fbe8e5,#3a1915);--plate:#f5f3ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:26px}h3{font-size:19px}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:linear-gradient(160deg,#0f3f45,#14555c 60%,#1b6a6c);color:#fff;position:relative;overflow:hidden}
+header svg.strata{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+header .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:center}
+header p{margin:8px 0 0;color:#cfe6e3;max-width:56ch}
+.gauge{width:150px;height:150px;position:relative}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge b{font:600 34px/1 Literata,Georgia,serif}.gauge small{font-size:12px;color:#cfe6e3}
+.trays{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px;margin-top:6px}
+.tray .tt{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#e4f1ef}
+.tray .tt b{font-variant-numeric:tabular-nums}
+.cells{display:flex;flex-wrap:wrap;gap:3px;padding:6px;background:rgba(0,0,0,.22);border-radius:8px;border:1px solid rgba(255,255,255,.12)}
+.cells i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.3);background:transparent}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#cfe6e3}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.4);display:inline-block}
+.utabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.utab{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:6px 14px;font-size:14px}.utab[aria-pressed=true]{background:#f0b46a;color:#1b1206;border-color:#f0b46a;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:#cfe6e3}.stats b{color:#fff}
+nav.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.mode{background:var(--pane);border:1px solid var(--line);color:var(--ink);padding:10px 12px;text-align:left}
+.mode b{display:block;font-size:16px}.mode span{font-size:13px;color:var(--mut)}
+.mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.mode[aria-pressed=true] span{color:#d4ecea}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:transparent;border:1px solid var(--line);color:var(--ink);padding:6px 14px;border-radius:22px;display:inline-flex;gap:8px;align-items:center}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--tealbg);border-color:var(--teal);color:var(--teal2);font-weight:600}
+.btn{background:var(--teal);color:#fff;border:0;padding:10px 20px;font-weight:600}
+.btn.cu{background:var(--cu);color:#1b1206}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 14px 34px -22px rgba(10,40,45,.45)}
+.label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:10px}
+.sbar{position:relative;height:26px;background:var(--pane);border-radius:13px;overflow:hidden;border:1px solid var(--line);margin-bottom:10px}
+.sbar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--cuD),var(--cu) 70%,#f0b46a);transition:width .45s;
+background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.18) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--cuD),var(--cu) 70%,#f0b46a)}
+.sbar span{position:absolute;inset:0;display:grid;place-content:center;font-size:13px;font-weight:700;color:var(--ink)}
+.dotsrow{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+.dotsrow i{flex:1 1 12px;max-width:40px;height:8px;border-radius:4px;background:var(--line)}
+.dotsrow i.ok{background:var(--ok)}.dotsrow i.bad{background:var(--bad)}.dotsrow i.now{background:var(--cu)}
+.kpis{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.kpi{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--pane);border:1px solid var(--line)}
+.kpi b{font-variant-numeric:tabular-nums}
+.prompt{font-size:20px;margin:0 0 14px}
+.big{font-family:Literata,Georgia,serif;font-size:clamp(28px,5vw,42px);font-weight:600;margin:4px 0 10px;line-height:1.1}
+.mid{font-size:21px;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{background:var(--pane);border:1px solid var(--line);color:var(--ink);text-align:left;padding:10px 14px}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+input[type=text]{font:inherit;font-size:18px;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--okbg);border-left:5px solid var(--ok)}
+.fb.bad{display:block;background:var(--badbg);border-left:5px solid var(--bad)}
+.fb small{display:block;color:var(--mut);margin-top:4px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
+.plate{background:var(--plate);border-radius:12px;border:1px solid #dcd6c8;padding:8px;margin:0}
+.plate svg{display:block;width:100%;height:auto}
+.plate figcaption{font-size:12px;color:#5f5a4e;padding:4px 4px 0}
+.hidekey .key{visibility:hidden}
+.audio{background:var(--tealbg);color:var(--teal2);border:1px solid var(--teal);padding:8px 14px;font-weight:600}
+.ex{font-style:italic;color:var(--mut)}
+.mic{width:96px;height:96px;border-radius:50%;background:var(--teal);color:#fff;border:0;font-weight:700;font-size:15px}
+.mic.on{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(179,53,42,.15)}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}.sbar i{transition:none}}
+/* reading */
+.rlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.rcard{background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.rcard:hover{border-color:var(--teal)}
+.rcard .plate{padding:4px}
+.mini{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.mini i{display:block;height:100%;background:var(--cu)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.passage{background:var(--pane);border-radius:14px;padding:18px;font-size:16.5px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.passage p{margin:0 0 12px}
+.term{border:0;border-bottom:2px dotted var(--teal);cursor:help;color:var(--teal2);background:none;padding:0;min-height:0;border-radius:0;font:inherit;font-weight:600}
+.tip{display:inline-block;margin-left:4px;font-size:13px;background:var(--cu);color:#1b1206;padding:0 7px;border-radius:6px}
+.exs h3{margin:22px 0 10px;display:flex;gap:10px;align-items:center}.exs h3:first-child{margin-top:0}
+.exs h3 em{font-style:normal;background:var(--teal);color:#fff;border-radius:8px;width:30px;height:30px;display:inline-grid;place-content:center;font-family:"Hanken Grotesk";font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.q.ok{border-color:var(--ok);background:var(--okbg)}.q.bad{border-color:var(--bad);background:var(--badbg)}
+.q p{margin:0 0 8px}
+.pill{background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:6px 12px;min-height:38px;border-radius:20px;font-size:15px}
+.pill[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.bank span{background:var(--tealbg);color:var(--teal2);padding:2px 10px;border-radius:14px;font-size:14px;font-weight:600}
+input.gapin{display:inline-block;width:11em;margin:2px 4px;font-size:16px;min-height:38px;padding:4px 10px}
+select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px;max-width:100%}
+.ans{font-size:13px;color:var(--ok);font-weight:600;display:block;margin-top:4px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--pane);border-radius:14px;padding:14px;margin:18px 0 10px}
+.ring{width:84px;height:84px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;font:600 22px Literata,Georgia,serif}
+/* glossary */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td .plate{width:120px;padding:3px}
+.lvl{display:flex;gap:3px}.lvl i{width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
+.muted{color:var(--mut);font-size:14px}
+.settings{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.rgrid,.split{grid-template-columns:minmax(0,1fr)}.passage{position:static;max-height:none}}
+@media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}.gauge{width:120px;height:120px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}.stack td:empty{display:none}}
+
+.utabs{margin:14px 0 6px}.progress-details{grid-column:1/-1}
+.progress-details>summary{cursor:pointer;color:#e4f1ef;width:fit-content}
+.progress-details .legend{margin-top:10px}.case-options{display:grid;gap:6px}
+.case-sheet table{margin:16px 0;font-variant-numeric:tabular-nums}
+.case-sheet thead th{color:var(--ink);background:var(--tealbg)}
+.case-sheet tbody th{font-weight:600;color:var(--ink);font-size:inherit}
+#stage details{margin:12px 0;border-top:1px solid var(--line);padding-top:8px}
+#stage details summary{cursor:pointer;color:var(--teal2);font-weight:700}
+#stage details[open]>summary{margin-bottom:9px}.case-feedback:not(:empty){margin:10px 0 0}
+.case-feedback:empty{display:none}.case-check{display:block;margin:6px 0}
+#case-report{margin-top:8px;display:block;width:100%;padding:10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;resize:vertical}
+.skip-stage:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){header .wrap{gap:10px}.gauge{display:none}.band{padding:18px max(4vw,12px)}
+.utabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.utab{border-radius:9px;text-align:left}
+nav.modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mode{padding:8px 4px;text-align:center;overflow-wrap:anywhere}.mode span{display:none}
+.rlist{grid-template-columns:minmax(0,1fr)}.case-sheet{padding:12px}.case-sheet td,.case-sheet th{overflow-wrap:anywhere}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<svg class="strata" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2">
+<path d="M0 150 C200 40 380 40 600 150 S1000 260 1200 150"/><path d="M0 180 C200 70 380 70 600 180 S1000 290 1200 180"/><path d="M0 210 C200 100 380 100 600 210 S1000 320 1200 210"/><path d="M0 240 C200 130 380 130 600 240 S1000 350 1200 240"/><path d="M0 270 C200 160 380 160 600 270 S1000 380 1200 270"/>
+<path d="M820 0 L700 300" stroke-dasharray="10 6" stroke="#f0b46a"/></g></svg>
+<div class="wrap">
+<div><h1>Geo English Lab</h1><nav class="utabs" id="utabs" aria-label="Tema de estudio"></nav>
+<p id="usub">Inglés técnico para minería, geología y metalurgia.</p>
+<div class="stats"><span>Términos dominados: <b id="gMast">0</b></span><span>Pendientes de repaso: <b id="gRev">0</b></span><span>Lecturas completadas: <b id="gRead">0 / 3</b></span></div></div>
+<div class="gauge" aria-label="Dominio total"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="14"/><circle id="gArc" cx="60" cy="60" r="50" fill="none" stroke="#f0b46a" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 400"/></svg><div class="v"><b id="gPct">0%</b><small>dominio total</small></div></div>
+<details class="progress-details"><summary>Ver avance por categoría</summary><div class="trays" id="trays"></div>
+<div class="legend"><span><i></i>nuevo</span><span><i style="background:rgba(255,255,255,.3)"></i>visto</span><span><i style="background:rgba(255,255,255,.6)"></i>aprendiendo</span><span><i style="background:#fff"></i>dominado (color de la categoría)</span></div></details>
+</div>
+</header>
+
+<main class="band"><div class="wrap">
+<nav class="modes" id="modes" aria-label="Tipo de ejercicio"></nav>
+<div class="row" style="margin:16px 0 8px" id="cats"></div>
+<div class="settings" style="margin-bottom:18px">
+<label>Acento <select id="accent"><option value="en-US">Estadounidense</option><option value="en-GB">Británico</option></select></label>
+<label>Velocidad <select id="rate"><option value="0.75">Lenta</option><option value="0.95" selected>Normal</option></select></label>
+<label>Ítems por sesión <select id="size"><option>6</option><option selected>10</option><option>15</option><option>20</option></select></label>
+</div>
+<a class="skip-stage" href="#stage">Ir al ejercicio</a>
+<section tabindex="-1" class="card" id="stage" aria-live="polite"></section>
+<p class="muted" style="margin-top:14px">Los ejercicios fallados vuelven al final de la sesión y quedan guardados en «Repaso». Los diagramas son esquemas didácticos dibujados para esta herramienta. El progreso se guarda en este navegador.</p>
+</div></main>
+
+<script>
+{
+/* ================= VOCABULARY ================= */
+const RAW=[
+['m','quartz','cuarzo','A hard silicate mineral (SiO2) with no cleavage and a glassy luster.','The vein is made of milky quartz with minor pyrite.','quartz'],
+['m','feldspar','feldespato','The most abundant group of rock-forming silicate minerals in the crust.','Pink feldspar gives this granite its color.'],
+['m','plagioclase','plagioclasa','A sodium–calcium feldspar that often shows fine parallel twinning stripes.','Plagioclase is the main light-colored mineral in gabbro.','plag'],
+['m','mica','mica','A sheet silicate that splits into thin, flexible flakes.','Muscovite is a light-colored mica common in schist.','mica'],
+['m','pyrite','pirita','A brassy iron sulfide (FeS2), often called fool\'s gold.','Cubic pyrite crystals are scattered through the shale.','pyrite'],
+['m','chalcopyrite','calcopirita','A copper–iron sulfide (CuFeS2), the most important copper ore mineral.','Chalcopyrite occurs as disseminated grains in the potassic zone.'],
+['m','bornite','bornita','A copper–iron sulfide with a purple-blue tarnish, nicknamed peacock ore.','Bornite is common in the high-grade core of the porphyry.'],
+['m','chalcocite','calcosina','A dark gray copper sulfide (Cu2S) typical of supergene enrichment zones.','A blanket of chalcocite lies just below the water table.'],
+['m','malachite','malaquita','A green copper carbonate that forms in the oxidized zone of copper deposits.','Bright green malachite stains the fractures near surface.','malachite'],
+['m','galena','galena','A heavy, silver-gray lead sulfide (PbS) with perfect cubic cleavage.','Galena breaks into small, shiny cubes.','galena'],
+['m','sphalerite','esfalerita','A zinc sulfide (ZnS), the main ore mineral of zinc.','Brown sphalerite occurs with galena in the vein.'],
+['m','hematite','hematita','An iron oxide (Fe2O3) with a characteristic reddish-brown streak.','The weathered outcrop is stained red by hematite.'],
+['m','magnetite','magnetita','A black iron oxide (Fe3O4) that is strongly attracted to a magnet.','The magnetometer survey detected abundant magnetite at depth.','magnetite'],
+['m','chromite','cromita','A black chromium–iron oxide that forms pods in mantle peridotite.','Massive chromite pods were mined in the ophiolite.','chromite'],
+['m','calcite','calcita','A calcium carbonate mineral that fizzes in dilute hydrochloric acid.','The calcite in the vein reacted vigorously with the acid.','calcite'],
+['m','gypsum','yeso','A soft calcium sulfate mineral (hardness 2) that can be scratched with a fingernail.','Gypsum forms when seawater evaporates in shallow basins.','gypsum'],
+['m','garnet','granate','A hard silicate mineral that often grows as well-formed twelve-sided crystals.','Red garnet crystals stand out in the schist.','garnet'],
+['m','olivine','olivino','A green magnesium–iron silicate typical of mantle rocks.','Fresh olivine is rare because it alters easily to serpentine.'],
+['m','pyroxene','piroxeno','A group of dark silicate minerals with two cleavages at about 90 degrees.','The gabbro is composed of plagioclase and pyroxene.','pyx'],
+['m','serpentine','serpentina','A green, soapy-feeling mineral group formed by hydration of olivine.','The peridotite is partly replaced by serpentine.'],
+['m','cleavage','clivaje','The tendency of a mineral to break along flat planes of weakness.','Mica has perfect cleavage in one direction.','cleavage'],
+['m','fracture','fractura','Breakage of a mineral along irregular or curved surfaces, not along planes.','Quartz shows a conchoidal fracture, like broken glass.','fracture'],
+['m','luster','brillo','The way a mineral surface reflects light, for example metallic or glassy.','Galena has a bright metallic luster.','luster',['lustre']],
+['m','streak','raya','The color of a mineral\'s powder when rubbed on unglazed porcelain.','Hematite has a reddish-brown streak.','streak'],
+['m','hardness','dureza','The resistance of a mineral to scratching, measured on the Mohs scale.','Quartz has a hardness of seven on the Mohs scale.','hardness'],
+['m','crystal habit','hábito cristalino','The typical external shape in which a mineral grows, such as cubic or prismatic.','Asbestos minerals have a fibrous crystal habit.','habit',['habit']],
+['m','specific gravity','peso específico','The density of a mineral compared with the density of water.','Galena has a high specific gravity of about 7.5.','sg',['relative density']],
+['m','tarnish','pátina (empañamiento)','A thin, often colorful film that forms on a mineral surface exposed to air.','The purple tarnish on bornite develops within days.','tarnish'],
+['m','ore mineral','mineral de mena','A mineral from which a metal can be extracted at a profit.','Chalcopyrite is the main ore mineral at this mine.','ore',['ore']],
+['m','gangue','ganga','The worthless minerals that surround the ore minerals.','The gangue consists mostly of quartz and calcite.','gangue'],
+['r','igneous rock','roca ígnea','A rock formed by the cooling and solidification of magma or lava.','Granite is an igneous rock that crystallized at depth.'],
+['r','sedimentary rock','roca sedimentaria','A rock formed by the deposition and cementation of sediments.','Sandstone is a common sedimentary rock.'],
+['r','metamorphic rock','roca metamórfica','A rock transformed by heat, pressure or fluids without melting.','Marble is a metamorphic rock derived from limestone.'],
+['r','granite','granito','A coarse-grained, light-colored plutonic rock rich in quartz and feldspar.','The granite intrusion cuts the older sedimentary rocks.','granite'],
+['r','diorite','diorita','A coarse-grained plutonic rock of intermediate composition, speckled black and white.','The diorite stock is surrounded by a halo of alteration.','diorite'],
+['r','gabbro','gabro','A dark, coarse-grained plutonic rock made of plagioclase and pyroxene.','Layered gabbro forms the lower oceanic crust.','gabbro'],
+['r','basalt','basalto','A dark, fine-grained volcanic rock formed from rapidly cooled lava.','Pillow basalt forms when lava erupts under the sea.','basalt'],
+['r','andesite','andesita','A gray, fine-grained volcanic rock of intermediate composition, typical of the Andes.','The stratovolcano is built of andesite lava flows.'],
+['r','rhyolite','riolita','A light-colored, silica-rich volcanic rock, the fine-grained equivalent of granite.','Flow-banded rhyolite caps the hill.'],
+['r','peridotite','peridotita','An ultramafic rock composed mostly of olivine and pyroxene.','Peridotite makes up most of the upper mantle.','peridotite'],
+['r','porphyry','pórfido','An igneous rock with large crystals set in a fine-grained groundmass.','The copper deposit is centered on a quartz monzonite porphyry.','porphyry'],
+['r','phenocryst','fenocristal','A large, early-formed crystal in a finer-grained igneous rock.','Each phenocryst of feldspar is about one centimeter long.','pheno'],
+['r','tuff','toba','A rock made of consolidated volcanic ash.','The welded tuff was deposited by a hot pyroclastic flow.'],
+['r','limestone','caliza','A sedimentary rock composed mainly of calcium carbonate.','The limestone contains abundant fossil shells.','limestone'],
+['r','sandstone','arenisca','A sedimentary rock made of sand-sized grains cemented together.','The sandstone is well sorted and cross-bedded.','sandstone'],
+['r','shale','lutita','A fine-grained sedimentary rock that splits into thin layers.','Black shale can be rich in organic matter.','shale'],
+['r','conglomerate','conglomerado','A sedimentary rock of rounded pebbles in a finer matrix.','The conglomerate was deposited by a fast-flowing river.','conglomerate'],
+['r','breccia','brecha','A rock made of angular fragments cemented together.','The hydrothermal breccia is cemented by tourmaline and chalcopyrite.','breccia'],
+['r','slate','pizarra','A fine-grained metamorphic rock that splits into thin, flat sheets.','Roofing tiles are often made of slate.','slate'],
+['r','schist','esquisto','A metamorphic rock with strong foliation and visible mica flakes.','The schist shines because of its abundant mica.','schist'],
+['r','gneiss','gneis','A high-grade metamorphic rock with alternating light and dark bands.','The gneiss shows bands of quartz-feldspar and biotite.','gneiss'],
+['r','marble','mármol','A metamorphic rock formed by recrystallization of limestone.','White marble is quarried for buildings.','marble'],
+['r','quartzite','cuarcita','A very hard metamorphic rock formed from quartz-rich sandstone.','The ridge is held up by resistant quartzite.'],
+['r','outcrop','afloramiento','A place where bedrock is exposed at the surface.','We sampled the fresh outcrop along the road cut.','outcrop'],
+['r','bedrock','roca firme','The solid rock beneath soil and loose sediment.','The drill hole reached bedrock at twelve meters.','bedrock'],
+['r','vein','veta','A sheet-like body of minerals that fills a fracture in rock.','A gold-bearing quartz vein crosses the outcrop.','vein'],
+['r','dike','dique','A sheet of igneous rock that cuts across the layering of the host rocks.','A basalt dike cuts the sandstone at a high angle.','dike',['dyke','dikes','dykes']],
+['r','sill','sill (manto)','A sheet of igneous rock intruded parallel to the layering of the host rocks.','A thick sill was injected between the shale beds.','sill'],
+['r','grain size','tamaño de grano','The average size of the crystals or particles in a rock.','The grain size of basalt is much finer than that of granite.','grain'],
+['r','weathering','meteorización','The breakdown of rocks at the surface by water, air and organisms.','Chemical weathering has turned the granite into clay.','weathering'],
+['s','fault','falla','A fracture along which the rock blocks have moved relative to each other.','The fault displaced the ore body by about fifty meters.'],
+['s','normal fault','falla normal','A fault where the hanging wall moves down relative to the footwall, caused by extension.','A normal fault bounds the eastern side of the basin.','normal'],
+['s','reverse fault','falla inversa','A steep fault where the hanging wall moves up relative to the footwall, caused by compression.','The reverse fault brought deeper rocks to the surface.','reverse'],
+['s','thrust fault','falla de cabalgamiento','A low-angle reverse fault where the hanging wall moves up over the footwall.','A major thrust fault placed old rocks on top of younger ones.','thrust',['thrust']],
+['s','strike-slip fault','falla de rumbo (transcurrente)','A fault where the blocks move horizontally past each other.','The strike-slip fault offset the river by two kilometers.','sslip',['transcurrent fault','wrench fault']],
+['s','hanging wall','bloque colgante (techo)','The block of rock above an inclined fault or vein.','The miners reinforced the hanging wall of the stope.','hw',['hangingwall']],
+['s','footwall','bloque yacente (piso)','The block of rock below an inclined fault or vein.','The ramp was driven in the footwall of the ore body.','fw',['foot wall']],
+['s','fold','pliegue','A bend in originally flat rock layers caused by compression.','The tight fold is visible in the cliff face.','fold'],
+['s','anticline','anticlinal','A fold that is convex upward, with the oldest rocks in its core.','Oil often accumulates at the crest of an anticline.','anticline'],
+['s','syncline','sinclinal','A fold that is concave upward, with the youngest rocks in its core.','The town sits in the center of a broad syncline.','syncline'],
+['s','limb','flanco','One of the two sides of a fold, between the hinges.','The western limb of the anticline dips steeply.','limb'],
+['s','hinge','charnela','The zone of maximum curvature of a fold.','The hinge of the fold is well exposed in the quarry.','hinge'],
+['s','axial plane','plano axial','The surface that joins the hinge lines of all the layers in a fold.','The axial plane of the syncline is nearly vertical.','axial',['axial surface']],
+['s','plunge','inmersión (plunge)','The angle of a linear feature, such as a fold axis, below the horizontal.','The fold axis has a plunge of twenty degrees to the south.','plunge'],
+['s','joint','diaclasa','A fracture in rock along which there has been no noticeable movement.','Water flows along a vertical joint in the granite.','joint',['joints']],
+['s','strike','rumbo','The direction of a horizontal line on an inclined plane.','The beds have a strike of north thirty east.','strike'],
+['s','dip','buzamiento','The angle between an inclined plane and the horizontal, measured perpendicular to strike.','The vein has a dip of sixty degrees to the west.','dip'],
+['s','bedding','estratificación','The layering of sedimentary rocks.','The bedding is nearly horizontal in this quarry.','bedding'],
+['s','unconformity','discordancia','A buried erosion surface that represents a gap in the geological record.','An angular unconformity separates the two sequences.','unconf'],
+['s','foliation','foliación','A planar fabric in metamorphic rocks produced by aligned minerals.','The foliation in the schist dips steeply to the south.','foliation'],
+['s','lineation','lineación','A linear fabric in a rock, such as aligned elongated minerals.','The stretching lineation plunges gently to the east.','lineation'],
+['s','shear zone','zona de cizalla','A tabular zone of intense deformation where rocks have been sheared.','Gold is concentrated along the shear zone.','shear'],
+['s','slickensides','estrías de falla','Polished, grooved fault surfaces that record the direction of slip.','The slickensides indicate oblique movement on the fault.','slick',['slickenside','slickenlines']],
+['s','horst','horst (pilar tectónico)','An uplifted block bounded by two normal faults.','The mine is located on a horst between two basins.','horst'],
+['s','graben','graben (fosa tectónica)','A down-dropped block bounded by two normal faults.','The valley occupies a graben filled with gravels.','graben'],
+['s','fault gouge','panizo de falla','Soft, clay-rich, finely ground rock along a fault plane.','The fault gouge made the tunnel walls unstable.','gouge',['gouge']]
+];
+RAW.push(
+['gp','geophysical survey','levantamiento geofísico','A systematic measurement of physical properties of the ground, such as magnetism or density.','The company commissioned a geophysical survey over the claim.'],
+['gp','magnetic survey','levantamiento magnético (magnetometría)','A survey that measures variations in the Earth\'s magnetic field caused by magnetic minerals.','The ground magnetic survey outlined a magnetite-rich intrusion.','magprof'],
+['gp','magnetic anomaly','anomalía magnética','A local departure of the measured magnetic field from the regional background.','A strong magnetic anomaly coincides with the skarn.','magmap'],
+['gp','magnetometer','magnetómetro','An instrument that measures the strength of the magnetic field.','The operator carried a proton magnetometer along each line.'],
+['gp','gravity survey','levantamiento gravimétrico','A survey that measures small variations in gravity caused by differences in rock density.','The gravity survey detected a dense massive sulfide body.','gravprof'],
+['gp','density contrast','contraste de densidad','The difference in density between a target body and its host rocks.','The density contrast between the ore and the host rock is large.'],
+['gp','induced polarization','polarización inducida (IP)','An electrical method that measures how the ground stores charge; it is sensitive to disseminated sulfides.','The induced polarization survey mapped the pyrite halo around the porphyry.','ip',['ip','induced polarisation','ip survey']],
+['gp','chargeability','cargabilidad','The ability of rocks to hold an electrical charge for a short time, measured in IP surveys.','High chargeability suggests disseminated sulfides at depth.','charge'],
+['gp','resistivity','resistividad','The resistance of rocks to the flow of electrical current.','Silicified rocks show high resistivity on the section.'],
+['gp','electromagnetic survey','levantamiento electromagnético (EM)','A method that induces currents in conductive bodies and measures the secondary magnetic field they produce.','The airborne electromagnetic survey found three strong conductors.','em',['em survey','em']],
+['gp','conductor','conductor','A body that conducts electricity well, such as massive sulfide or graphite.','The drill hole intersected the conductor at 180 meters.'],
+['gp','airborne survey','levantamiento aerotransportado','A survey flown by plane, helicopter or drone to cover large areas quickly.','The airborne survey was completed in two weeks.','flight'],
+['gp','line spacing','espaciamiento entre líneas','The distance between parallel survey lines.','A closer line spacing gives better resolution.','flightls'],
+['gp','radiometric survey','levantamiento radiométrico (espectrometría gamma)','A survey that measures natural gamma radiation from potassium, uranium and thorium.','The radiometric survey highlights potassic alteration.'],
+['gp','seismic survey','levantamiento sísmico','A method that records sound waves reflected or refracted by subsurface layers.','A seismic survey imaged the basin to two kilometers depth.','seismic'],
+['gp','inversion','inversión','A mathematical process that builds a model of the subsurface from geophysical data.','The 3D inversion shows a chargeable body below the outcrop.'],
+['gp','downhole survey','registro de pozo (survey de fondo)','Measurements made by lowering an instrument into a drill hole.','A downhole survey measured the deviation of the hole.'],
+['gc','geochemical anomaly','anomalía geoquímica','An area where element concentrations are clearly higher (or lower) than the local background.','A copper geochemical anomaly extends for two kilometers.','gcmap'],
+['gc','background','fondo (valor de fondo)','The normal range of element concentrations in an area without mineralization.','The anomaly is ten times above background.','histbg'],
+['gc','threshold','umbral','The value that separates background from anomalous concentrations.','Values above the threshold of 150 ppm were considered anomalous.','histth'],
+['gc','pathfinder element','elemento guía (indicador)','An element associated with mineralization that is easier to detect than the target metal.','Arsenic is a useful pathfinder element for gold.',null,['pathfinder']],
+['gc','stream sediment sampling','muestreo de sedimentos de quebrada','Collecting fine sediment from active streams to detect mineralization upstream.','Stream sediment sampling was used in the first stage of exploration.','stream',['stream sediment survey']],
+['gc','catchment','cuenca de drenaje (cuenca de captación)','The area drained by a stream above a sampling point.','Each sample represents a catchment of about five square kilometers.','catch',['drainage basin']],
+['gc','soil sampling','muestreo de suelos','Collecting soil samples on a regular grid to map geochemical anomalies.','Soil sampling on a 50-meter grid defined the target.','soilgrid'],
+['gc','dispersion halo','halo de dispersión','A zone around an ore body where elements have spread into the host rocks or soil.','The gold deposit is surrounded by a wide dispersion halo of arsenic.','halo',['halo']],
+['gc','assay','ensayo (análisis químico)','A chemical analysis that measures the metal content of a sample.','The assay returned 2.4 grams per tonne gold.'],
+['gc','fire assay','ensayo al fuego','A classical method for measuring gold and platinum by melting the sample in a furnace.','Gold was analyzed by fire assay with an atomic absorption finish.'],
+['gc','detection limit','límite de detección','The lowest concentration that a method can reliably distinguish from the analytical background.','Many samples were below the detection limit for silver.'],
+['gc','parts per million','partes por millón (ppm)','A unit of concentration equal to one gram per tonne.','The soil contains 350 parts per million copper.',null,['ppm']],
+['gc','grade','ley','The concentration of a valuable metal in rock, ore or a sample.','The average grade of the deposit is 0.6% copper.'],
+['gc','portable XRF','XRF portátil','A handheld X-ray fluorescence analyzer that gives element concentrations in the field.','The geologist checked the core with a portable XRF.',null,['pxrf','handheld xrf']],
+['gc','multi-element analysis','análisis multielemento','An analysis that reports the concentrations of many elements in one sample.','Multi-element analysis revealed a zinc–lead–silver association.',null,['multielement analysis']],
+['gc','geochemical signature','firma geoquímica','The characteristic combination of elements associated with a deposit type.','The Cu–Mo–Au geochemical signature points to a porphyry system.'],
+['mp','geological map','mapa geológico','A map that shows the distribution of rock units, contacts and structures.','The new geological map shows three intrusive phases.','geomap',['geologic map']],
+['mp','mapping','cartografiado (mapeo geológico)','Recording geological observations on a map in the field.','Detailed mapping at 1:2,000 scale revealed new veins.',null,['geological mapping']],
+['mp','base map','mapa base','A map with topography, roads and grid lines on which field data are plotted.','The team printed a base map with contour lines.'],
+['mp','scale','escala','The ratio between a distance on the map and the real distance on the ground.','A map at 1:10,000 scale is good for regional work.','scale'],
+['mp','contact','contacto','The boundary between two different rock units.','The contact between the granite and the limestone is sharp.','contact'],
+['mp','rock unit','unidad litológica','A body of rock with similar characteristics that can be mapped.','Each rock unit has its own color on the map.','unit',['map unit','lithological unit']],
+['mp','legend','leyenda','The key that explains the colors and symbols used on a map.','Check the legend before you read the map.','legend'],
+['mp','cross-section','sección transversal (perfil geológico)','A vertical slice through the ground that shows the geology at depth.','The cross-section shows the dip of the ore body.','xsec',['cross section']],
+['mp','topographic map','mapa topográfico','A map that shows the shape of the land surface with contour lines.','We used a topographic map to plan the traverse.','topo'],
+['mp','contour line','curva de nivel','A line on a map that joins points of equal elevation.','Each contour line is labeled with its elevation.','contour',['contour']],
+['mp','compass-clinometer','brújula con clinómetro','A compass used to measure the orientation of planes and lines, such as strike and dip.','She measured the bedding with a compass-clinometer.','compass',['compass','brunton','brunton compass','compass clinometer']],
+['mp','traverse','recorrido (travesía)','A planned route along which a geologist makes and records observations.','Each traverse crossed the main structures at right angles.','traverse'],
+['mp','field notebook','libreta de campo','A notebook used to record observations, sketches and sample numbers in the field.','Write the sample number in your field notebook.',null,['field book','notebook']],
+['mp','GPS','GPS (navegador satelital)','A satellite-based system that gives the position of a point on the Earth.','Every station was located with a handheld GPS.',null,['global positioning system']],
+['mp','alteration','alteración (hidrotermal)','Changes in rock mineralogy and texture caused by hot fluids.','Phyllic alteration surrounds the potassic core.','alter',['hydrothermal alteration']],
+['mp','gossan','gossan (sombrero de hierro)','An iron-oxide-rich, weathered cap over a sulfide deposit.','The red gossan on the hilltop led to the discovery.','gossan'],
+['mp','float','rodado (bloque suelto)','Loose rock fragments that have moved downslope from their source outcrop.','Mineralized float was traced uphill to the vein.','float',['boulder']],
+['rs','remote sensing','teledetección (sensores remotos)','Collecting information about the Earth\'s surface from satellites or aircraft, without direct contact.','Remote sensing helped to select targets in the desert.'],
+['rs','satellite image','imagen satelital','A picture of the Earth\'s surface recorded by a sensor on a satellite.','The satellite image shows the outline of the intrusion.',null,['satellite imagery']],
+['rs','spectral band','banda espectral','A range of wavelengths recorded by a sensor.','Each spectral band is stored as a separate layer.','bands',['band']],
+['rs','multispectral','multiespectral','Describes a sensor that records a few broad spectral bands.','ASTER is a multispectral sensor with fourteen bands.'],
+['rs','hyperspectral','hiperespectral','Describes a sensor that records hundreds of narrow, contiguous spectral bands.','Hyperspectral data can identify individual clay minerals.'],
+['rs','reflectance','reflectancia','The fraction of incoming light that a surface reflects at each wavelength.','Kaolinite has a low reflectance near 2.2 micrometers.','spectrum'],
+['rs','absorption feature','rasgo de absorción','A dip in a reflectance spectrum caused by a specific mineral or chemical bond.','The absorption feature at 2.2 micrometers indicates Al-OH clays.','absorb',['absorption band']],
+['rs','false color composite','composición en falso color','An image made by displaying non-visible bands as red, green and blue.','Vegetation appears red in this false color composite.','fcc',['false colour composite','false-color composite']],
+['rs','band ratio','cociente de bandas','An image made by dividing one band by another to enhance specific materials.','A band ratio of 4/6 highlights clay alteration.',null,['band ratioing']],
+['rs','spatial resolution','resolución espacial','The size of the smallest area on the ground that one pixel represents.','ASTER has a spatial resolution of 15 meters in the visible bands.','res'],
+['rs','pixel','píxel','The smallest element of a digital image.','Each pixel covers thirty by thirty meters.','pixel'],
+['rs','digital elevation model','modelo digital de elevación','A grid of elevation values that represents the land surface.','Faults are easy to see on a shaded digital elevation model.','dem',['dem']],
+['rs','lineament','lineamiento','A long, straight feature in the landscape that may reflect a fault or fracture.','Gold prospects cluster along a northeast-trending lineament.','lineament'],
+['rs','aerial photograph','fotografía aérea','A photograph of the ground taken from an aircraft or drone.','An aerial photograph from 1970 shows the original drainage.',null,['aerial photo']],
+['rs','drone','dron (UAV)','A small unmanned aircraft used for photography and surveys.','A drone was used to map the open pit.','drone',['uav']],
+['rs','georeferencing','georreferenciación','Assigning real-world coordinates to an image or a scanned map.','Georeferencing the old map took an afternoon.'],
+['sp','sample','muestra','A small portion of rock, soil or sediment collected for analysis.','Label each sample with a unique number.'],
+['sp','grab sample','muestra selectiva (de mano)','A single rock picked by hand; it is not representative of the whole outcrop.','A grab sample from the vein returned high gold.','grab'],
+['sp','chip sample','muestra por esquirlas (chip)','A sample made of small rock chips taken at regular intervals across an outcrop.','The chip sample was collected across two meters of the vein.','chip'],
+['sp','channel sample','muestra de canal','A sample cut as a continuous groove across an outcrop or vein.','A channel sample is more representative than a grab sample.','channel'],
+['sp','trench','trinchera (zanja)','A long excavation dug to expose bedrock below soil cover.','The trench exposed a sheared contact under the soil.','trench'],
+['sp','diamond drilling','perforación diamantina','Drilling with a diamond-set bit that recovers a solid cylinder of rock.','Diamond drilling is slower but gives better information.','drill',['core drilling']],
+['sp','reverse circulation drilling','perforación de circulación reversa (RC)','A drilling method that recovers rock chips through the inner tube of a dual-wall pipe.','Reverse circulation drilling is cheaper than diamond drilling.',null,['rc drilling','reverse circulation','rc']],
+['sp','drill core','testigo de perforación','A cylinder of rock recovered by diamond drilling.','The drill core is split in half with a diamond saw.','core',['core']],
+['sp','core box','caja de testigos','A tray with channels that holds drill core in order of depth.','Each core box holds about four meters of core.','corebox',['core tray']],
+['sp','core recovery','recuperación de testigo','The length of core recovered divided by the length drilled, in percent.','Core recovery was poor in the fault zone.'],
+['sp','logging','logueo (descripción de testigos)','Recording the geology of drill core or chips in a systematic way.','Geotechnical logging is done before the core is split.',null,['core logging']],
+['sp','interval','intervalo (tramo)','A section of a drill hole between two depths.','The best interval returned 1.2% copper over 40 meters.','interval'],
+['sp','duplicate','duplicado','A second sample of the same material, used to check sampling precision.','Insert one duplicate every twenty samples.'],
+['sp','blank','blanco','A control sample with negligible target analyte content, used to check for contamination.','A blank is inserted after each high-grade sample.'],
+['sp','certified reference material','material de referencia certificado (estándar)','A sample with a known grade used to check the accuracy of the laboratory.','The certified reference material returned the expected value.',null,['standard','crm','reference material']],
+['sp','QA/QC','QA/QC (aseguramiento y control de calidad)','Quality assurance and quality control procedures that make assay data reliable.','The QA/QC program includes blanks, duplicates and standards.','qc',['qaqc','quality assurance and quality control']],
+['sp','chain of custody','cadena de custodia','A record of who handled the samples from the field to the laboratory.','The chain of custody was documented for every shipment.'],
+['sp','sample preparation','preparación de muestras','Drying, crushing, splitting and pulverizing samples before analysis.','Sample preparation was done at the site laboratory.',null,['preparation']]
+);
+RAW.push(
+  ['op', 'bench', 'banco', 'A step-shaped working level cut into the side of an open pit.', 'The crew loaded ore on the upper bench.', 'opBench'],
+  ['op', 'haul road', 'camino de acarreo', 'A road used by trucks to move material around a mine.', 'The haul road connects the pit to the stockpile.', 'opHaulRoad'],
+  ['op', 'working face', 'frente de trabajo', 'The exposed surface from which material is being excavated.', 'The shovel moved to the eastern working face.'],
+  ['op', 'stockpile', 'pila de acopio', 'Material stored in a pile for later use or processing.', 'The trucks delivered ore to the stockpile.', 'opStockpile'],
+  ['op', 'waste rock', 'roca estéril', 'Rock removed during mining that is classified for disposal instead of ore processing.', 'The dispatcher sent the waste rock to the designated dump.'],
+  ['op', 'payload', 'carga útil', 'The mass of material carried by a loaded truck, excluding the truck itself.', 'The average payload was 80 tonnes.'],
+  ['op', 'cycle time', 'tiempo de ciclo', 'The elapsed time for one complete operating cycle, such as loading, hauling, dumping and returning.', 'The average cycle time increased by three minutes.'],
+  ['op', 'downtime', 'tiempo de parada', 'The time during which a piece of equipment is out of service.', 'The supervisor recorded 25 minutes of downtime for the shovel.'],
+  ['op', 'dispatch', 'despacho de flota', 'The function that assigns equipment and coordinates material movements at a mine.', 'Call dispatch to confirm the destination of the next load.'],
+  ['op', 'shift handover', 'entrega de turno', 'The exchange of operating information between the outgoing and incoming crews.', 'The supervisor reported the road closure during the shift handover.', null, ['shift handoff']],
+  ['op', 'dilution', 'dilución', 'The inclusion of material of lower grade in the ore during mining, reducing its average grade.', 'The geologist checked the ore boundary to assess dilution.'],
+  ['op', 'grade control', 'control de leyes', 'The work of sampling, interpreting and marking material to guide mining and routing decisions.', 'The grade control team updated the ore boundary.'],
+  ['op', 'stope', 'caserón o tajeo', 'An underground excavation from which ore is extracted.', 'The survey team measured the volume of the empty stope.', 'opStope'],
+  ['op', 'ramp', 'rampa', 'An inclined access route that connects levels in a mine.', 'The ramp connects the upper and lower levels.'],
+  ['met', 'plant feed', 'alimentación de planta', 'The material entering a processing plant.', 'The plant feed contained both oxide and sulfide minerals.'],
+  ['met', 'head grade', 'ley de cabeza', 'The concentration of a valuable component in the feed to a process.', 'The head grade was 0.80 percent copper.'],
+  ['met', 'throughput', 'tasa de procesamiento', 'The amount of material processed per unit of time.', 'The mill throughput averaged 500 tonnes per hour.'],
+  ['met', 'crusher', 'chancadora o trituradora', 'A machine that breaks coarse rock into smaller pieces.', 'The crusher reduced the size of the incoming rock.', 'metCrusher'],
+  ['met', 'ball mill', 'molino de bolas', 'A rotating mill in which grinding balls reduce particle size.', 'The ball mill ground the crushed ore.', 'metBallMill'],
+  ['met', 'liberation', 'liberación mineral', 'The separation of valuable mineral grains from the surrounding minerals as particles break.', 'The test measured copper mineral liberation at three grind sizes.'],
+  ['met', 'slurry', 'pulpa', 'A mixture of solid particles suspended in a liquid.', 'The pump moved the slurry to the flotation cells.'],
+  ['met', 'flotation', 'flotación', 'A separation process in which selected particles attach to bubbles and rise into a froth.', 'The flotation circuit produced a copper concentrate.', 'metFlotation', ['froth flotation']],
+  ['met', 'concentrate', 'concentrado', 'A product enriched in the valuable mineral relative to the feed.', 'The concentrate contained 24 percent copper.'],
+  ['met', 'tailings', 'relaves o colas', 'Material remaining after the valuable components have been separated in a processing plant.', 'The tailings still contained some unrecovered copper.'],
+  ['met', 'copper recovery', 'recuperación de cobre', 'The percentage of copper in the feed that reports to a specified product.', 'The copper recovery to concentrate reached 90 percent.'],
+  ['met', 'thickener', 'espesador', 'A settling vessel that separates a slurry into a denser underflow and a clearer overflow.', 'Clear water flowed over the rim of the thickener.', 'metThickener'],
+  ['met', 'mass balance', 'balance de masa', 'An accounting of the mass entering, leaving and accumulating inside a defined system.', 'The engineer checked the mass balance across the flotation circuit.'],
+  ['met', 'leaching', 'lixiviación', 'The extraction of a valuable component from a solid by dissolving it in a liquid.', 'The team compared copper extraction during leaching of two oxide samples.']
+);
+
+const T=RAW.map((a,i)=>({id:i,cat:a[0],en:a[1],es:a[2],def:a[3],ex:a[4],d:a[5]||null,alt:a[6]||[]}));
+const byEn=Object.fromEntries(T.map(t=>[t.en,t]));
+const CATS={all:'Todo',m:'Minerales',r:'Rocas',s:'Estructuras',gp:'Geofísica',gc:'Geoquímica',mp:'Cartografía',rs:'Sensores remotos',sp:'Muestreo',op:'Operación minera',met:'Metalurgia',rev:'Repaso'};
+const CCOL={m:'#e0913a',r:'#3aa6a0',s:'#d4604c',gp:'#9a86e0',gc:'#e0913a',mp:'#3aa6a0',rs:'#5b9be0',sp:'#d4604c',op:'#f1ad65',met:'#65c3c3'};
+const UNITS={1:{name:'Minerales, rocas y estructuras geológicas',cats:['m','r','s']},2:{name:'Exploración mineral',cats:['gp','gc','mp','rs','sp']},3:{name:'Operación minera',cats:['op']},4:{name:'Procesamiento y metalurgia',cats:['met']}};
+
+/* ================= DIAGRAMS (SVG plates, 240x160) ================= */
+let U=0;
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="Hanken Grotesk,system-ui,sans-serif" font-size="${o.fs||12}" font-weight="${o.b?700:600}" fill="${o.c||'#1b1f24'}" stroke="${o.c==='#fff'?'rgba(0,0,0,.65)':'rgba(255,255,255,.88)'}" stroke-width="3.2" paint-order="stroke"${o.key?' class="key"':''}>${s}</text>`;
+const K=(x,y,s,o={})=>tx(x,y,s,{...o,key:1,b:1,c:'#7a2f12',fs:o.fs||13});
+const P=(pts,f,ex='')=>`<polygon points="${pts}" fill="${f}" stroke="#2a2a2a" stroke-opacity=".45" stroke-width="1" ${ex}/>`;
+const AR=(x1,y1,x2,y2,c='#1b1f24',w=2.2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/><polygon points="${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}" fill="${c}"/>`};
+const LAY=['#e9d3a1','#b5c6c8','#d99a6c','#93a6ae','#e7ca8b','#a9b79c','#cf8b6d'];
+function bands(f,y0s,cols=LAY){let s='';for(let i=0;i<y0s.length-1;i++){const top=[],bot=[];for(let x=-10;x<=250;x+=10){top.push(x+','+f(x,y0s[i]).toFixed(1));bot.unshift(x+','+f(x,y0s[i+1]).toFixed(1))}s+=`<polygon points="${top.concat(bot).join(' ')}" fill="${cols[i%cols.length]}" stroke="#3b3b3b" stroke-opacity=".35"/>`}return s}
+const step=(a,b,d)=>{const r=[];for(let y=a;y<=b;y+=d)r.push(y);return r};
+function grains(seed,n,smin,smax,cols,shape='rect',ang=null){const r=rng(seed);let s='';for(let i=0;i<n;i++){const x=r()*250-5,y=r()*170-5,w=smin+r()*(smax-smin),c=cols[Math.floor(r()*cols.length)],a=ang===null?r()*180:ang+(r()-.5)*14;
+if(shape==='rect')s+=`<rect x="${(x-w/2).toFixed(1)}" y="${(y-w*.35).toFixed(1)}" width="${w.toFixed(1)}" height="${(w*.7).toFixed(1)}" fill="${c}" transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" stroke="#000" stroke-opacity=".15"/>`;
+else if(shape==='circ')s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(w/2).toFixed(1)}" ry="${(w/2.6).toFixed(1)}" fill="${c}" transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" stroke="#000" stroke-opacity=".2"/>`;
+else if(shape==='dot')s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(w/2).toFixed(1)}" fill="${c}"/>`;
+else if(shape==='flake')s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(w/2).toFixed(1)}" ry="1.6" fill="${c}" transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+else{const k=5,pts=[];for(let j=0;j<k;j++){const t=j/k*6.283+r()*.8,rr=w/2*(.6+r()*.5);pts.push((x+rr*Math.cos(t)).toFixed(1)+','+(y+rr*Math.sin(t)).toFixed(1))}s+=`<polygon points="${pts.join(' ')}" fill="${c}" stroke="#000" stroke-opacity=".3"/>`}}return s}
+const sw=(bg,inner)=>`<rect width="240" height="160" fill="${bg}"/>${inner}`;
+const wav=(y,a,p,ph=0)=>{let d='';for(let x=-10;x<=250;x+=6)d+=(x<0?'M':'L')+x+','+(y+a*Math.sin((x+ph)/p)).toFixed(1);return d};
+function fault(kind,hl){const u=++U;let A,B,line,dy,arr;
+if(kind==='thrust'){A='0,0 240,0 240,38 24,160 0,160';B='24,160 240,38 240,160';line=[24,160,240,38];dy=-14}
+else{A='0,0 90,0 150,160 0,160';B='90,0 240,0 240,160 150,160';line=[90,0,150,160];dy=kind==='normal'?14:-14}
+const ys=step(-60,230,24);let s=`<defs><clipPath id="a${u}"><polygon points="${kind==='thrust'?B:A}"/></clipPath><clipPath id="b${u}"><polygon points="${kind==='thrust'?A:B}"/></clipPath></defs>`;
+const flat=(x,y)=>y;s+=`<g clip-path="url(#a${u})">${bands(flat,ys)}</g><g clip-path="url(#b${u})"><g transform="translate(0,${dy})">${bands(flat,ys)}</g></g>`;
+const hwPoly=kind==='thrust'?A:B,fwPoly=kind==='thrust'?B:A;
+if(hl)s+=P(hl==='hw'?hwPoly:fwPoly,'rgba(217,130,43,.45)','stroke="none"');
+s+=`<line x1="${line[0]}" y1="${line[1]}" x2="${line[2]}" y2="${line[3]}" stroke="#151515" stroke-width="3"/>`;
+const vx=line[2]-line[0],vy=line[3]-line[1],L=Math.hypot(vx,vy),ux=vx/L,uy=vy/L,mx=(line[0]+line[2])/2,my=(line[1]+line[3])/2,nx=uy,ny=-ux;
+// hanging wall side: normal-vector pointing to hanging wall
+const hs=kind==='thrust'?-1:1,hx=mx+nx*16*hs,hy=my+ny*16*hs,fx=mx-nx*16*hs,fy=my-ny*16*hs;
+const hwDown=kind==='normal';const sg=kind==='thrust'?-1:1; // along +u = down-dip for normal/reverse (line goes downward)
+const d1=hwDown?1:-1;
+s+=AR(hx-ux*22*d1,hy-uy*22*d1,hx+ux*22*d1,hy+uy*22*d1)+AR(fx+ux*22*d1,fy+uy*22*d1,fx-ux*22*d1,fy-uy*22*d1);
+if(!hl){s+=kind==='thrust'?tx(180,20,'hanging wall')+tx(190,140,'footwall'):tx(180,24,'hanging wall')+tx(46,24,'footwall');
+s+=K(kind==='thrust'?70:200,kind==='thrust'?20:150,{normal:'normal fault',reverse:'reverse fault',thrust:'thrust fault'}[kind])}
+else s+=hl==='hw'?K(180,24,'hanging wall'):K(48,24,'footwall');
+return s}
+function foldD(kind,extra){const up=kind!=='syn';const f=up?(x,y)=>y-55*Math.exp(-(((x-120)/55)**2)):(x,y)=>y+55*Math.exp(-(((x-120)/55)**2));
+let s=bands(f,up?step(70,230,24):step(-40,160,24));
+if(kind==='anti'&&!extra)s+=tx(120,150,'oldest')+tx(34,84,'youngest',{a:'start'})+K(120,14,'anticline');
+if(kind==='syn')s+=tx(120,32,'youngest')+tx(30,150,'oldest',{a:'start'})+K(120,150,'syncline');
+if(extra==='hinge')s+=`<circle cx="120" cy="64" r="18" fill="none" stroke="#7a2f12" stroke-width="3"/>`+K(120,30,'hinge');
+if(extra==='limb')s+=`<ellipse cx="66" cy="102" rx="38" ry="15" transform="rotate(-38 66 102)" fill="rgba(217,130,43,.35)" stroke="#7a2f12" stroke-width="2.5"/>`+K(40,148,'limb');
+if(extra==='axial')s+=`<line x1="120" y1="0" x2="120" y2="160" stroke="#7a2f12" stroke-width="2.5" stroke-dasharray="7 5"/>`+K(176,18,'axial plane');
+return s}
+const cube=(x,y,a,c)=>P(`${x},${y} ${x+a},${y+a*.48} ${x},${y+a*.96} ${x-a},${y+a*.48}`,c[0])+P(`${x-a},${y+a*.48} ${x},${y+a*.96} ${x},${y+a*2.06} ${x-a},${y+a*1.58}`,c[1])+P(`${x},${y+a*.96} ${x+a},${y+a*.48} ${x+a},${y+a*1.58} ${x},${y+a*2.06}`,c[2]);
+const rock=(f)=>f;
+const D={
+quartz:()=>sw('#e8eef0',P('90,60 105,55 105,140 90,135','#dfe8ee')+P('105,55 135,55 135,140 105,140','#f6f9fb')+P('135,55 150,60 150,135 135,140','#c6d4dc')+P('90,60 105,55 120,14','#e9f0f4')+P('105,55 135,55 120,14','#ffffff')+P('135,55 150,60 120,14','#cfdbe2')+tx(178,150,'hexagonal prism')),
+plag:()=>sw('#ece8df',`<g transform="rotate(-12 120 80)">${P('40,45 200,45 200,115 40,115','#f3f1ea')}${step(48,196,10).map((x,i)=>`<rect x="${x}" y="46" width="5" height="68" fill="${i%2?'#d9d6cc':'#faf8f2'}"/>`).join('')}</g>`+tx(120,148,'polysynthetic twinning')),
+mica:()=>sw('#ece6d6',[0,1,2,3,4,5].map(i=>P(`${50+i*3},${110-i*7} ${170+i*3},${110-i*7} ${190+i*3},${96-i*7} ${70+i*3},${96-i*7}`,i%2?'#b99a62':'#d1b47a')).join('')+`<g transform="rotate(-18 120 50)">${P('80,48 190,48 205,38 95,38','#e2cc95')}</g>`+tx(120,146,'thin sheets peel off')),
+pyrite:()=>sw('#ece6d6',cube(120,28,50,['#efd36b','#c9a53c','#a8862a'])+[0,1,2,3,4].map(i=>`<line x1="${78+i*9}" y1="${60+i*4.3}" x2="${78+i*9}" y2="${112+i*4.3}" stroke="#8a6c1c" stroke-opacity=".5"/>`).join('')+tx(180,150,'striated cube')),
+malachite:()=>sw('#e6efe9',[60,48,38,28,19,11,5].map((r,i)=>`<circle cx="95" cy="92" r="${r}" fill="${['#1f6f4a','#3b9a69','#1a5b3d','#4fb07d','#24774f','#63c08e','#2f8a5e'][i]}"/>`).join('')+[40,30,21,12,6].map((r,i)=>`<circle cx="175" cy="70" r="${r}" fill="${['#2f8a5e','#55b585','#1d6444','#4aa676','#28794f'][i]}"/>`).join('')+tx(180,140,'banded, green')),
+galena:()=>sw('#e9e9e9',cube(80,40,28,['#d4d8dc','#9aa1a8','#7a8188'])+cube(140,30,34,['#ccd1d6','#939aa2','#737a82'])+cube(185,78,20,['#d8dcdf','#a0a6ad','#80868d'])+tx(120,152,'cubic cleavage fragments')),
+magnetite:()=>sw('#e7e6e3',P('110,20 60,80 122,94','#5e6268')+P('110,20 122,94 165,78','#3a3e43')+P('60,80 122,94 110,142','#2a2d31')+P('122,94 165,78 110,142','#1c1e21')+`<path d="M190 60 v40 a14 14 0 0 0 28 0 v-40" fill="none" stroke="#b3352a" stroke-width="9"/><rect x="185.5" y="52" width="9" height="12" fill="#ccc"/><rect x="213.5" y="52" width="9" height="12" fill="#ccc"/>`+tx(120,155,'octahedron, magnetic')),
+chromite:()=>sw('#7d8b52',grains(7,240,6,12,['#6f7d46','#8c9a5b','#5d6a3a','#9aa76a'],'ang')+[[70,70,30,18],[160,100,40,22],[110,130,18,10]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#141414"/>`).join('')+K(160,68,'chromite')+tx(60,24,'peridotite host',{c:'#fff'})),
+calcite:()=>sw('#efe9dc',P('80,50 150,40 170,72 100,82','#fbf4e3')+P('100,82 170,72 160,130 90,140','#eadcc0')+P('80,50 100,82 90,140 70,108','#d6c4a1')+tx(170,152,'rhombohedron')),
+gypsum:()=>sw('#ece8e0',`<g transform="rotate(-25 120 80)">${P('50,70 190,62 196,82 56,90','#f7f5ef')}${P('50,70 190,62 184,56 44,64','#ffffff')}</g>`+`<path d="M168 112 q14 -8 26 2 l-6 22 q-10 6 -20 0 z" fill="#e9b99c" stroke="#9c6b52"/>`+tx(90,140,'H = 2: a fingernail scratches it')),
+garnet:()=>{const c=[120,80],r=58,pts=[];for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2;pts.push([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)])}const cc=['#8e2b33','#a8353e','#6e1f27'];let s='';for(let i=0;i<3;i++){const p1=pts[i*2],p2=pts[i*2+1],p3=pts[(i*2+2)%6];s+=P(`${c} ${p1} ${p2} ${p3}`,cc[i])}return sw('#efe8e2',s+tx(184,150,'dodecahedron'))},
+pyx:()=>sw('#e9e5dc',P('85,40 155,40 185,70 185,100 155,130 85,130 55,100 55,70','#3b3f37')+step(52,190,12).map(x=>`<line x1="${x}" y1="40" x2="${x-40}" y2="130" stroke="#9aa190" stroke-width="1"/>`).join('').replace(/^/,'<g clip-path="url(#px)">')+'</g>'+step(52,190,12).map(x=>`<line x1="${x-40}" y1="40" x2="${x}" y2="130" stroke="#9aa190" stroke-width="1"/>`).join('').replace(/^/,'<g clip-path="url(#px)">')+'</g>'+'<defs><clipPath id="px"><polygon points="85,40 155,40 185,70 185,100 155,130 85,130 55,100 55,70"/></clipPath></defs>'+tx(120,152,'two cleavages at ~90°')),
+cleavage:()=>sw('#ece6d6',P('40,120 80,120 80,96 120,96 120,72 160,72 160,48 200,48 200,140 40,140','#cdbb8f')+P('40,120 52,112 92,112 80,120','#e6d6ac')+P('80,96 92,88 132,88 120,96','#e6d6ac')+P('120,72 132,64 172,64 160,72','#e6d6ac')+P('160,48 172,40 212,40 200,48','#e6d6ac')+P('200,48 212,40 212,132 200,140','#ab9868')+tx(80,40,'flat, parallel planes')),
+fracture:()=>sw('#e6ebee',`<path d="M40 130 Q40 40 130 30 Q210 30 210 110 Q160 140 40 130Z" fill="#cfd8de" stroke="#55606a"/>`+[0,1,2,3,4].map(i=>`<path d="M${70+i*14} ${120-i*2} Q${90+i*10} ${60+i*6} ${150+i*6} ${54+i*10}" fill="none" stroke="#7d8a95" stroke-width="1.5"/>`).join('')+tx(120,152,'curved, shell-like surfaces')),
+luster:()=>{const u=++U;return sw('#ecebe8',`<defs><radialGradient id="m${u}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#d9dde2"/><stop offset=".5" stop-color="#7c848c"/><stop offset="1" stop-color="#2d3237"/></radialGradient><radialGradient id="g${u}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#eaf4f8" stop-opacity=".95"/><stop offset="1" stop-color="#9fc1cf" stop-opacity=".8"/></radialGradient></defs><circle cx="70" cy="72" r="44" fill="url(#m${u})"/><circle cx="170" cy="72" r="44" fill="url(#g${u})" stroke="#86a9b8"/>`+tx(70,140,'metallic')+tx(170,140,'glassy'))},
+streak:()=>sw('#e2ddd3',P('30,110 160,110 210,60 80,60','#ffffff')+`<path d="M95 92 Q130 84 170 76" stroke="#8a3a22" stroke-width="7" stroke-linecap="round" opacity=".8"/>`+P('170,40 200,30 214,50 190,64','#55524c')+tx(100,140,'powder on unglazed porcelain')),
+hardness:()=>{let s='';const nm={1:'talc',5:'apatite',7:'quartz',10:'diamond'};for(let i=1;i<=10;i++){const h=8+i*9;s+=`<rect x="${10+(i-1)*22.5}" y="${128-h}" width="17" height="${h}" rx="3" fill="${i===7?'#d9822b':'#3aa6a0'}" opacity="${.45+i*.05}"/>`+tx(18.5+(i-1)*22.5,144,i,{fs:11});if(nm[i])s+=tx(i===10?230:18.5+(i-1)*22.5,122-h,nm[i],{fs:10,a:i===10?'end':'middle'})}return sw('#eef1f0',s+K(8,16,'Mohs scale of hardness',{fs:12,a:'start'}))},
+habit:()=>sw('#ecebe5',cube(40,40,18,['#e7c95a','#c9a53c','#a8862a'])+P('100,40 112,36 112,96 100,92','#dfe8ee')+P('112,36 124,40 124,92 112,96','#c6d4dc')+P('100,40 112,36 124,40 112,22','#fff')+`<g transform="rotate(-20 160 70)">${P('140,50 185,46 187,58 142,62','#f2efe6')}</g>`+step(196,226,4).map((x,i)=>`<line x1="${x}" y1="36" x2="${x+6-i}" y2="96" stroke="#7d8a6a" stroke-width="1.5"/>`).join('')+tx(40,120,'cubic')+tx(112,120,'prismatic')+tx(162,120,'bladed')+tx(208,120,'fibrous'))+K(120,150,'crystal habit'),
+sg:()=>sw('#eceae4',`<line x1="120" y1="20" x2="120" y2="140" stroke="#555" stroke-width="4"/><rect x="95" y="136" width="50" height="8" fill="#555"/><line x1="50" y1="34" x2="190" y2="58" stroke="#333" stroke-width="4"/><line x1="60" y1="36" x2="60" y2="70" stroke="#666"/><line x1="180" y1="56" x2="180" y2="96" stroke="#666"/><path d="M38 70 h44 l-6 8 h-32z" fill="#888"/><path d="M158 96 h44 l-6 8 h-32z" fill="#888"/>`+cube(60,46,11,['#d8dcdf','#a0a6ad','#80868d'])+cube(180,72,11,['#d4d8dc','#9aa1a8','#7a8188']).replace(/#d4d8dc|#9aa1a8|#7a8188/g,m=>({'#d4d8dc':'#f6f9fb','#9aa1a8':'#dfe8ee','#7a8188':'#c6d4dc'}[m]))+tx(60,100,'quartz 2.65')+tx(180,126,'galena 7.5')+tx(120,155,'same size, different weight')),
+tarnish:()=>{const u=++U;return sw('#ebe8e4',`<defs><linearGradient id="t${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c58a3e"/><stop offset=".35" stop-color="#7d3f98"/><stop offset=".6" stop-color="#2f5fb3"/><stop offset=".85" stop-color="#6f2a7a"/><stop offset="1" stop-color="#b9743a"/></linearGradient></defs><path d="M40 120 Q30 60 90 40 Q160 20 200 70 Q215 120 150 135 Q90 145 40 120Z" fill="url(#t${u})" stroke="#3d2b45"/>`+tx(120,152,'iridescent surface film'))},
+ore:()=>sw('#ece9e2',grains(11,90,6,12,['#f4f1ea','#dcd8ce'],'ang')+grains(5,14,6,12,['#c9a53c','#8f7a3a'],'ang')+`<circle cx="120" cy="80" r="26" fill="none" stroke="#7a2f12" stroke-width="2.5"/>`+P('110,72 128,70 132,86 116,92','#d4af45')+K(120,40,'ore mineral')+tx(120,150,'metallic grains')),
+gangue:()=>sw('#ece9e2',grains(11,90,6,12,['#f4f1ea','#dcd8ce'],'ang')+grains(5,14,6,12,['#c9a53c','#8f7a3a'],'ang')+`<rect x="20" y="20" width="200" height="120" fill="rgba(58,166,160,.18)" stroke="#0f4a50" stroke-dasharray="6 4"/>`+K(120,30,'gangue')+tx(120,150,'quartz and calcite around the sulfides')),
+granite:()=>sw('#e9ddd1',grains(3,150,10,22,['#e4a38f','#f4f1ea','#b9bcc0','#e4a38f','#f4f1ea'],'rect')+grains(9,26,5,10,['#2f3236'],'rect')),
+diorite:()=>sw('#c9cbcb',grains(4,140,9,18,['#f1f0ec','#2c2f32','#f1f0ec','#3a3d40','#9ea2a5'],'rect')),
+gabbro:()=>sw('#3f4544',grains(5,160,10,20,['#2a2f2d','#c6c9c2','#1e2220','#4a514c','#b3b8b0'],'rect')),
+basalt:()=>sw('#3a3d40',grains(6,900,1,3,['#2b2d30','#55595e','#45494d'],'dot')+[[60,50,6],[150,40,4],[190,110,7],[90,120,5],[40,130,3],[200,60,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1b1d1f" stroke="#6a6e72"/>`).join('')+tx(120,152,'fine-grained, with gas holes',{c:'#fff'})),
+porphyry:()=>sw('#8b918c',grains(8,700,1,2.5,['#7b817c','#a1a7a2'],'dot')+grains(12,22,12,24,['#f0ece2','#e8dfcf'],'rect')+tx(120,152,'large crystals in a fine groundmass')),
+pheno:()=>sw('#8b918c',grains(8,700,1,2.5,['#7b817c','#a1a7a2'],'dot')+grains(12,22,12,24,['#f0ece2','#e8dfcf'],'rect')+`<rect x="100" y="64" width="40" height="26" fill="#f6f2e8" stroke="#7a2f12" stroke-width="3" transform="rotate(-15 120 77)"/>`+K(120,50,'phenocryst')),
+limestone:()=>sw('#c6cac6',grains(13,300,1,3,['#b3b8b4','#d6d9d5'],'dot')+[[50,40],[130,60],[190,40],[80,110],[170,120],[30,90]].map(([x,y])=>`<path d="M${x-14} ${y} a14 12 0 0 1 28 0 z" fill="#efeee8" stroke="#8c918c"/>`+[0,1,2].map(k=>`<line x1="${x}" y1="${y}" x2="${x-10+k*10}" y2="${y-10}" stroke="#8c918c"/>`).join('')).join('')+tx(120,152,'fossil shells')),
+sandstone:()=>sw('#e2c38f',grains(14,700,2,4.5,['#c99c5a','#f1dcae','#d9b273'],'dot')+[40,80,120].map(y=>`<path d="${wav(y,3,40)}" stroke="#b78a4e" fill="none" stroke-opacity=".6"/>`).join('')+tx(120,152,'sand-sized grains')),
+shale:()=>sw('#5d5f5a',step(6,154,5).map((y,i)=>`<line x1="0" y1="${y}" x2="240" y2="${y+(i%3)-1}" stroke="${i%2?'#4a4c48':'#73766f'}" stroke-width="2"/>`).join('')+tx(120,152,'thin layers',{c:'#fff'})),
+conglomerate:()=>sw('#b9a98b',grains(15,500,1,3,['#a8987a','#cbbc9f'],'dot')+grains(16,26,14,30,['#8e9aa2','#d8cfc0','#7a6a5a','#b4775a','#e1dccf'],'circ')+tx(120,152,'rounded pebbles')),
+breccia:()=>sw('#9c9384',grains(17,500,1,3,['#8b8274','#b0a898'],'dot')+grains(18,24,16,30,['#d6d0c4','#5b5f63','#c49a6c','#efe9dc'],'ang')+tx(120,152,'angular fragments')),
+slate:()=>sw('#4b5563',step(-160,240,6).map((x,i)=>`<line x1="${x}" y1="0" x2="${x+160}" y2="160" stroke="${i%2?'#3f4855':'#5a6575'}" stroke-width="2"/>`).join('')+tx(120,152,'smooth, flat sheets',{c:'#fff'})),
+schist:()=>sw('#8f9590',step(0,160,10).map((y,i)=>`<path d="${wav(y,4,22,i*7)}" stroke="#6d736e" fill="none" stroke-width="2"/>`).join('')+grains(19,120,6,14,['#e9eef0','#c8d3d6','#ffffff'],'flake',-8)+tx(120,152,'wavy, with shiny mica')),
+gneiss:()=>sw('#e8c9b6',[0,1,2,3,4,5,6,7].map(i=>`<path d="${wav(10+i*20,7,30,i*11)} L250,${30+i*20} L-10,${30+i*20}Z" fill="${i%2?'#2f3236':'#f0dccd'}" opacity="${i%2?.85:1}"/>`).join('')+tx(120,152,'light and dark bands')),
+marble:()=>sw('#f3f2ee',grains(20,500,2,5,['#e7e5df','#fbfaf7'],'dot')+[`M0 40 Q60 30 100 70 T240 60`,`M0 120 Q80 100 140 130 T240 110`].map(d=>`<path d="${d}" stroke="#9aa0a6" fill="none" stroke-width="2" opacity=".7"/>`).join('')+tx(120,152,'recrystallized, sugary')),
+peridotite:()=>sw('#7d8b52',grains(21,260,6,13,['#7a8a3e','#93a24f','#5d6a3a','#2f3a28'],'ang')+tx(120,152,'olivine and pyroxene',{c:'#fff'})),
+outcrop:()=>sw('#cfe3ec',`<path d="M0 120 Q60 60 120 70 Q180 80 240 50 L240 160 L0 160Z" fill="#9aa876"/>`+`<path d="M70 78 L150 76 L160 132 L64 134Z" fill="#c4a682"/>`+step(84,128,10).map(y=>`<line x1="68" y1="${y}" x2="156" y2="${y-2}" stroke="#8a6d4c"/>`).join('')+K(110,40,'outcrop')+tx(205,150,'soil cover')),
+bedrock:()=>sw('#ddd',`<rect y="0" width="240" height="40" fill="#7a5a3e"/><rect y="40" width="240" height="40" fill="#b39573"/>`+grains(22,30,6,14,['#9c8466','#c9b291'],'ang').replace(/<polygon/g,'<polygon clip-path="url(#bd)"')+`<defs><clipPath id="bd"><rect y="40" width="240" height="40"/></clipPath></defs><rect y="80" width="240" height="80" fill="#8f9aa2"/>`+step(90,150,14).map(y=>`<line x1="0" y1="${y}" x2="240" y2="${y}" stroke="#6f7b84"/>`).join('')+tx(40,24,'soil',{a:'start'})+tx(40,64,'loose sediment',{a:'start'})+K(40,124,'bedrock',{a:'start'})),
+vein:()=>sw('#8f9a9e',grains(23,500,1,3,['#7f8a8e','#a6b0b4'],'dot')+`<path d="M0 120 L240 40 L240 64 L0 144Z" fill="#f2f2ee"/>`+grains(24,26,3,6,['#d4af45'],'dot').replace(/<circle/g,'<circle clip-path="url(#vn)"')+`<defs><clipPath id="vn"><path d="M0 120 L240 40 L240 64 L0 144Z"/></clipPath></defs>`+K(70,90,'vein')),
+dike:()=>sw('#ddd',bands((x,y)=>y,step(0,180,22))+`<path d="M106 0 L132 0 L138 160 L112 160Z" fill="#3a3d40"/>`+K(122,150,'dike',{c:'#7a2f12'})+tx(144,20,'layered host rock',{a:'start',fs:11})),
+sill:()=>sw('#ddd',bands((x,y)=>y,[0,22,44,66])+`<rect x="0" y="66" width="240" height="24" fill="#3a3d40"/>`+bands((x,y)=>y,[90,112,134,160])+K(120,60,'sill')),
+grain:()=>sw('#eee',`<g clip-path="url(#gl)">${sw('#e9ddd1',grains(3,150,10,22,['#e4a38f','#f4f1ea','#b9bcc0','#2f3236'],'rect'))}</g><g clip-path="url(#gr)">${grains(6,1400,1,3,['#2b2d30','#55595e','#45494d'],'dot').replace(/^/,'<rect x="122" width="118" height="160" fill="#3a3d40"/>')}</g><defs><clipPath id="gl"><rect width="118" height="160"/></clipPath><clipPath id="gr"><rect x="122" width="118" height="160"/></clipPath></defs>`+tx(59,150,'coarse-grained')+tx(181,150,'fine-grained')+K(120,20,'grain size')),
+weathering:()=>sw('#d9e8ef',`<path d="M30 160 L30 80 Q30 50 70 46 L170 44 Q210 46 210 86 L210 160Z" fill="#a9a196"/>`+`<path d="M30 160 L30 110 Q60 96 100 104 Q150 112 210 98 L210 160Z" fill="#8f877c"/>`+grains(25,30,4,10,['#c9a77e','#b08b62'],'ang').replace(/<polygon/g,'<polygon clip-path="url(#wt)"')+`<defs><clipPath id="wt"><rect x="20" y="30" width="200" height="40"/></clipPath></defs>`+step(40,200,22).map(x=>`<line x1="${x}" y1="6" x2="${x-6}" y2="22" stroke="#3f7fb0" stroke-width="2"/>`).join('')+K(120,134,'weathering',{c:'#fff'})+tx(190,62,'clay')),
+fold:()=>bands((x,y)=>y+20*Math.sin(x/240*Math.PI*3),step(-10,190,24))+K(200,150,'fold'),
+anticline:()=>foldD('anti'),syncline:()=>foldD('syn'),hinge:()=>foldD('anti','hinge'),limb:()=>foldD('anti','limb'),axial:()=>foldD('anti','axial'),
+plunge:()=>sw('#eef1f0',`<path d="M30 62 L210 62" stroke="#666" stroke-dasharray="6 5" stroke-width="2"/>`+AR(30,62,210,126,'#7a2f12',3.5)+`<path d="M90 62 A60 60 0 0 1 86.5 82" fill="none" stroke="#333" stroke-width="2"/>`+tx(170,54,'horizontal')+tx(108,80,'20°',{a:'start'})+tx(150,140,'fold axis')+K(60,30,'plunge')),
+normal:()=>fault('normal'),reverse:()=>fault('reverse'),thrust:()=>fault('thrust'),hw:()=>fault('normal','hw'),fw:()=>fault('normal','fw'),
+sslip:()=>sw('#e6dfc9',`<path d="M118 0 L122 40 L117 80 L123 120 L119 160" stroke="#151515" stroke-width="3" fill="none"/><rect x="0" y="92" width="119" height="12" fill="#7d7d7d"/><rect x="121" y="46" width="119" height="12" fill="#7d7d7d"/>`+AR(60,40,60,70)+AR(180,120,180,90)+tx(40,152,'map view',{a:'start'})+`<path d="M215 140 l6 -18 l6 18 l-6 -5z" fill="#333"/>`+tx(221,118,'N')+K(120,16,'strike-slip fault')),
+horst:()=>hg(true),graben:()=>hg(false),
+joint:()=>bands((x,y)=>y,step(0,180,26))+[50,96,150,196].map((x,i)=>`<path d="M${x} 0 L${x+3} 50 L${x-2} 100 L${x+2} 160" stroke="#1b1b1b" stroke-width="2" fill="none"/>`).join('')+K(120,150,'joint')+tx(120,20,'no offset across the cracks'),
+strike:()=>sw('#ece7d6',[40,70,100,150,180,210].map(x=>`<path d="M${x} 0 Q${x+6} 80 ${x} 160" stroke="#8c7a5a" fill="none"/>`).join('')+`<line x1="125" y1="40" x2="125" y2="120" stroke="#7a2f12" stroke-width="4"/><line x1="125" y1="80" x2="143" y2="80" stroke="#7a2f12" stroke-width="4"/>`+tx(160,85,'35',{a:'start'})+`<path d="M24 40 l6 -18 l6 18 l-6 -5z" fill="#333"/>`+tx(30,56,'N')+K(125,142,'strike: N–S')+tx(190,24,'map view')),
+dip:()=>sw('#d7e6ee',`<rect y="40" width="240" height="120" fill="#e8d9b5"/>`+step(-60,240,22).map(x=>`<line x1="${x}" y1="40" x2="${x+130}" y2="160" stroke="#8c6b3e" stroke-width="2"/>`).join('')+`<line x1="40" y1="40" x2="140" y2="40" stroke="#333" stroke-dasharray="5 4" stroke-width="2"/><path d="M90 40 A50 50 0 0 1 81 74" stroke="#7a2f12" stroke-width="3" fill="none"/>`+tx(96,70,'35°',{a:'start'})+K(150,28,'dip')+tx(30,28,'ground',{a:'start'})),
+bedding:()=>bands((x,y)=>y+(x/240)*4,[0,18,30,58,70,96,112,140,160],['#e9d3a1','#7f8b8f','#d99a6c','#b5c6c8','#e7ca8b','#93a6ae','#cf8b6d','#e9d3a1'])+K(200,150,'bedding'),
+unconf:()=>{const u=++U;return `<defs><clipPath id="uc${u}"><path d="${wav(80,6,18)} L250,170 L-10,170Z"/></clipPath></defs><g clip-path="url(#uc${u})">${step(-200,240,20).map((x,i)=>`<polygon points="${x},170 ${x+20},170 ${x+140},-10 ${x+120},-10" fill="${LAY[i%LAY.length]}" stroke="#3b3b3b" stroke-opacity=".35"/>`).join('')}</g>`+bands((x,y)=>y,[0,26,52]).replace(/^/,'')+`<path d="${wav(80,6,18)} L250,52 L-10,52Z" fill="#e7ca8b" stroke="#3b3b3b" stroke-opacity=".35"/><path d="${wav(80,6,18)}" stroke="#7a2f12" stroke-width="3.5" fill="none"/>`+K(120,100,'unconformity',{c:'#7a2f12'})},
+foliation:()=>sw('#a7aca8',step(0,160,8).map((y,i)=>`<path d="${wav(y-12+i*2,3,26,i*5).replace(/L(\d+),/g,(m,x)=>m)}" stroke="#5f6660" fill="none" stroke-width="1.6" transform="rotate(-18 120 80)"/>`).join('')+grains(26,90,6,12,['#eef2f2','#d1dbdc'],'flake',-18)+K(120,150,'foliation')),
+lineation:()=>sw('#eceae4',P('20,120 160,120 220,40 80,40','#b9bfb7')+grains(27,60,8,18,['#3d4440','#5b625d'],'flake',-14).replace(/<ellipse/g,'<ellipse clip-path="url(#ln)"')+`<defs><clipPath id="ln"><polygon points="20,120 160,120 220,40 80,40"/></clipPath></defs>`+AR(60,140,170,112,'#7a2f12',3)+K(120,154,'lineation')),
+shear:()=>sw('#c9cdc9',`<path d="M0 50 L240 30 L240 110 L0 130Z" fill="#9fa6a2"/>`+[30,80,130,180].map(x=>`<path d="M${x} 96 C${x+20} 96 ${x+16} 60 ${x+40} 64 C${x+20} 64 ${x+24} 100 ${x} 96Z" fill="#e2e6e3" stroke="#555"/>`).join('')+`<line x1="0" y1="50" x2="240" y2="30" stroke="#222" stroke-width="2"/><line x1="0" y1="130" x2="240" y2="110" stroke="#222" stroke-width="2"/>`+AR(60,22,130,16)+AR(180,140,110,146)+K(200,80,'shear zone')),
+slick:()=>sw('#e6e4de',P('30,130 170,130 220,40 80,40','#9aa3a6')+step(0,140,9).map(o=>`<line x1="${40+o}" y1="122" x2="${80+o}" y2="50" stroke="#e9eef0" stroke-width="2" clip-path="url(#sk)"/>`).join('')+`<defs><clipPath id="sk"><polygon points="30,130 170,130 220,40 80,40"/></clipPath></defs>`+AR(176,150,214,84,'#7a2f12',3)+tx(150,154,'slip direction')+K(80,26,'slickensides')),
+gouge:()=>sw('#ddd',`<path d="M0 0 L104 0 L124 160 L0 160Z" fill="#b5c6c8"/><path d="M122 0 L240 0 L240 160 L142 160Z" fill="#d99a6c"/><path d="M104 0 L122 0 L142 160 L124 160Z" fill="#8c7b6a"/>`+grains(28,160,1,2.5,['#5f5246','#b9a996'],'dot').replace(/<circle/g,'<circle clip-path="url(#gg)"')+`<defs><clipPath id="gg"><path d="M104 0 L122 0 L142 160 L124 160Z"/></clipPath></defs>`+K(150,40,'fault gouge',{a:'start'})+`<line x1="168" y1="36" x2="122" y2="60" stroke="#7a2f12" stroke-width="2"/>`)
+};
+function hg(horst){const u=++U;const C=horst?'90,0 150,0 170,160 70,160':'80,0 160,0 140,160 100,160';const Lp=horst?'0,0 90,0 70,160 0,160':'0,0 80,0 100,160 0,160';const Rp=horst?'150,0 240,0 240,160 170,160':'160,0 240,0 240,160 140,160';
+const ys=step(-40,200,22),fl=(x,y)=>y,dy=horst?-16:16;
+return `<defs><clipPath id="hL${u}"><polygon points="${Lp}"/></clipPath><clipPath id="hC${u}"><polygon points="${C}"/></clipPath><clipPath id="hR${u}"><polygon points="${Rp}"/></clipPath></defs><g clip-path="url(#hL${u})">${bands(fl,ys)}</g><g clip-path="url(#hR${u})">${bands(fl,ys)}</g><g clip-path="url(#hC${u})"><g transform="translate(0,${dy})">${bands(fl,ys)}</g></g>`+P(C,'rgba(217,130,43,.35)','stroke="#151515" stroke-width="3" stroke-opacity="1"')+AR(120,horst?70:50,120,horst?50:70,'#151515',3)+K(120,horst?150:150,horst?'horst':'graben')+tx(36,20,'normal faults',{a:'start'})}
+const curve=(f,x0=10,x1=230,dx=4)=>{let d='';for(let x=x0;x<=x1;x+=dx)d+=(x===x0?'M':'L')+x+','+f(x).toFixed(1);return d};
+const gs=(x,c,w)=>Math.exp(-(((x-c)/w)**2));
+function profile(kind){const mag=kind==='mag';const f=mag?x=>70-42*gs(x,112,26)+18*gs(x,160,22):x=>78-40*gs(x,128,40);
+return sw('#eef2f1',`<line x1="10" y1="${mag?70:78}" x2="230" y2="${mag?70:78}" stroke="#9aa5a3" stroke-dasharray="4 4"/><path d="${curve(f)}" stroke="#7a2f12" stroke-width="3" fill="none"/>`+step(14,226,14).map(x=>`<circle cx="${x}" cy="${f(x).toFixed(1)}" r="2.6" fill="#7a2f12"/>`).join('')+
+`<rect y="104" width="240" height="56" fill="#d8c7a2"/><line x1="0" y1="104" x2="240" y2="104" stroke="#555"/>`+step(14,226,14).map(x=>`<path d="M${x-3} 104 l3 -6 l3 6z" fill="#333"/>`).join('')+
+`<ellipse cx="128" cy="136" rx="34" ry="12" fill="${mag?'#2d3237':'#8a5a3c'}"/>`+tx(128,156,mag?'magnetite-rich body':'dense body',{fs:11})+tx(30,16,mag?'field (nT)':'gravity (mGal)',{a:'start'})+K(176,96,mag?'magnetic survey':'gravity survey'))}
+function hist(v){const hs=[4,9,18,30,38,34,24,15,9,6,5,4,3,2,2,1];let s='';hs.forEach((h,i)=>{const x=24+i*13;s+=`<rect x="${x}" y="${124-h*2.4}" width="11" height="${h*2.4}" fill="${i>=10?'#d4604c':'#3aa6a0'}" opacity=".85"/>`});
+s=sw('#f2f2ee',`<line x1="20" y1="124" x2="232" y2="124" stroke="#333"/><line x1="20" y1="20" x2="20" y2="124" stroke="#333"/>`+s+tx(126,144,'Cu (ppm, log scale)')+tx(206,64,'anomalous',{fs:11}));
+if(v==='bg')s+=`<rect x="22" y="22" width="126" height="102" fill="rgba(58,166,160,.18)" stroke="#0f4a50" stroke-dasharray="5 4"/>`+K(86,38,'background')+`<line x1="154" y1="20" x2="154" y2="124" stroke="#999" stroke-dasharray="3 3"/>`;
+else s+=`<line x1="154" y1="16" x2="154" y2="124" stroke="#b3352a" stroke-width="3.5"/>`+K(156,14,'threshold',{a:'start'});return s}
+function stream(v){const br=['M120 160 C118 130 124 110 120 80 C116 60 110 40 96 12','M120 80 C140 66 160 50 196 30','M121 120 C100 110 80 96 40 92','M150 58 C150 40 160 26 158 6','M84 100 C76 80 62 66 54 40'];
+let s=sw('#ece4cf','');if(v==='catch')s+=`<path d="M120 80 C100 70 70 60 60 20 L90 0 L170 0 C190 20 215 20 230 30 C200 60 160 80 120 80Z" fill="rgba(217,130,43,.35)" stroke="#7a2f12" stroke-dasharray="6 4" stroke-width="2"/>`;
+s+=br.map(d=>`<path d="${d}" stroke="#3f7fb0" stroke-width="3" fill="none"/>`).join('')+[[120,80],[121,120],[150,58],[84,100],[120,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#151515" stroke-width="2"/>`).join('');
+return s+tx(30,150,'○ sample site',{a:'start'})+(v==='catch'?K(176,104,'catchment'):K(138,104,'stream sediment sampling',{fs:11}))}
+function geomap(v){let s=sw('#f3efe2',`<path d="M0 0 L170 0 L170 160 L0 160Z" fill="#cfe0b0"/><path d="M0 70 C40 60 80 90 120 70 C140 60 160 66 170 60 L170 160 L0 160Z" fill="#9fc3d6"/><ellipse cx="78" cy="40" rx="40" ry="24" fill="#e7a0a0"/><path d="M0 120 C50 112 100 130 170 116 L170 160 L0 160Z" fill="#e9cf8c"/>`+
+`<path d="M0 70 C40 60 80 90 120 70 C140 60 160 66 170 60" stroke="#222" fill="none" stroke-width="1.6"/><path d="M0 120 C50 112 100 130 170 116" stroke="#222" fill="none" stroke-width="1.6"/><ellipse cx="78" cy="40" rx="40" ry="24" fill="none" stroke="#222" stroke-width="1.6"/>`+
+`<line x1="132" y1="96" x2="150" y2="90" stroke="#111" stroke-width="2"/><line x1="141" y1="93" x2="144" y2="101" stroke="#111" stroke-width="2"/><rect x="176" y="20" width="58" height="92" fill="#fff" stroke="#888"/>`+[['#e7a0a0','granite'],['#cfe0b0','andesite'],['#9fc3d6','limestone'],['#e9cf8c','sandstone']].map(([c,n],i)=>`<rect x="181" y="${28+i*20}" width="12" height="10" fill="${c}" stroke="#555"/><text x="197" y="${37+i*20}" font-size="9" font-family="Hanken Grotesk,sans-serif" fill="#333">${n}</text>`).join(''));
+if(v==='contact')s+=`<path d="M0 70 C40 60 80 90 120 70 C140 60 160 66 170 60" stroke="#d9822b" fill="none" stroke-width="5"/>`+K(60,96,'contact');
+else if(v==='legend')s+=`<rect x="174" y="18" width="62" height="96" fill="none" stroke="#d9822b" stroke-width="4"/>`+K(205,134,'legend');
+else if(v==='unit')s+=`<ellipse cx="78" cy="40" rx="40" ry="24" fill="rgba(122,47,18,.25)" stroke="#d9822b" stroke-width="4"/>`+K(78,44,'rock unit');
+else s+=K(85,150,'geological map');return s}
+function topo(v){const rings=[[66,52],[54,42],[42,32],[30,22],[18,12]];let s=sw('#f5f1e4',rings.map(([a,b],i)=>`<ellipse cx="${116+i*3}" cy="${82-i*2}" rx="${a*1.5}" ry="${b*1.4}" fill="none" stroke="#9a6b3c" stroke-width="${i===2?2.2:1.3}" transform="rotate(-12 120 80)"/>`).join('')+`<path d="M196 160 C188 120 200 90 236 70" stroke="#3f7fb0" stroke-width="2" fill="none"/>`);
+if(v==='contour')s+=`<ellipse cx="122" cy="78" rx="63" ry="44.8" fill="none" stroke="#d9822b" stroke-width="4" transform="rotate(-12 120 80)"/>`+tx(62,110,'1200 m',{fs:11})+K(120,154,'contour line');
+else s+=tx(122,82,'▲ 1450',{fs:11})+tx(30,140,'1200',{fs:10})+K(120,154,'topographic map');return s}
+function spec(v){const f=x=>126-90*(1-Math.exp(-(x-20)/60))+(x>165&&x<205?34*gs(x,186,10):0)+18*gs(x,150,8);
+let s=sw('#f2f4f6',`<line x1="20" y1="134" x2="232" y2="134" stroke="#333"/><line x1="20" y1="20" x2="20" y2="134" stroke="#333"/><path d="${curve(f,22,230,2)}" stroke="#2e5f9a" stroke-width="3" fill="none"/>`+tx(126,158,'wavelength (µm)',{fs:11})+[[22,'0.4'],[120,'1.4'],[186,'2.2']].map(([x,l])=>tx(x,146,l,{fs:10})).join(''));
+if(v==='abs')s+=`<circle cx="186" cy="${f(186).toFixed(0)}" r="16" fill="none" stroke="#d9822b" stroke-width="3.5"/>`+K(150,30,'absorption feature')+tx(10,16,'R',{a:'start'});else s+=K(80,30,'reflectance');return s}
+function pix(v){const r=rng(31),cols=['#9bb07a','#c9b48a','#7f9a6b','#d8c9a3','#a9a08f','#6f8f5e'];
+const grid=(x0,y0,n,m,sz)=>{let s='';for(let i=0;i<n;i++)for(let j=0;j<m;j++)s+=`<rect x="${x0+i*sz}" y="${y0+j*sz}" width="${sz}" height="${sz}" fill="${cols[Math.floor(r()*cols.length)]}" stroke="#fff" stroke-opacity=".5"/>`;return s};
+if(v==='res')return sw('#f2f2ee',grid(10,20,4,4,26)+grid(130,20,8,8,13)+tx(62,144,'30 m pixels')+tx(182,144,'15 m pixels')+K(120,14,'spatial resolution'));
+return sw('#f2f2ee',grid(20,10,8,5,25)+`<rect x="120" y="60" width="25" height="25" fill="none" stroke="#d9822b" stroke-width="4"/>`+K(132,150,'pixel'))}
+const smp=v=>{let s=sw('#cfd6d6',`<path d="M0 0 L240 0 L240 160 L0 160Z" fill="#9aa3a3"/>`+step(10,160,18).map(y=>`<path d="${wav(y,3,30)}" stroke="#808a8a" fill="none"/>`).join('')+`<path d="M40 160 L110 0 L150 0 L80 160Z" fill="#f1efe6"/>`+tx(70,20,'vein',{a:'start'}));
+if(v==='grab')s+=`<polygon points="104,84 122,76 132,92 116,104" fill="#e9d48a" stroke="#7a2f12" stroke-width="3"/>`+K(180,96,'grab sample');
+if(v==='chip')s+=step(20,220,16).map(x=>`<circle cx="${x}" cy="${118-(x-20)*0.12}" r="4" fill="#7a2f12"/>`).join('')+K(170,146,'chip sample');
+if(v==='channel')s+=`<path d="M20 120 L220 96 L220 106 L20 130Z" fill="#5b3a24" stroke="#7a2f12" stroke-width="2"/>`+K(170,146,'channel sample');return s};
+Object.assign(D,{
+magprof:()=>profile('mag'),gravprof:()=>profile('grav'),
+magmap:()=>{const ring=(cx,cy,cols,rx,ry)=>cols.map((c,i)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx*(1-i/cols.length)}" ry="${ry*(1-i/cols.length)}" fill="${c}"/>`).join('');return sw('#d9e6ee',ring(110,76,['#bcd5e0','#f2e6a0','#f4b86a','#e9803f','#c9452f','#8e1f1f'],96,62)+ring(170,112,['#9ec3da','#6fa3c9','#3d77b0'],40,26)+tx(112,72,'+850 nT',{fs:11})+tx(172,115,'−200',{fs:10})+K(60,150,'magnetic anomaly'))},
+ip:()=>sw('#eaf0ef',`<rect y="50" width="240" height="110" fill="#d8c7a2"/><line x1="0" y1="50" x2="240" y2="50" stroke="#444"/>`+[30,90,150,210].map(x=>`<path d="M${x-4} 50 l4 -10 l4 10z" fill="#151515"/>`).join('')+tx(30,32,'C1')+tx(90,32,'P1')+tx(150,32,'P2')+tx(210,32,'C2')+[30,50,70].map(d=>`<path d="M30 50 Q120 ${50+d*1.9} 210 50" fill="none" stroke="#3f7fb0" stroke-dasharray="5 4" stroke-width="1.6"/>`).join('')+`<ellipse cx="128" cy="118" rx="44" ry="16" fill="rgba(201,165,60,.35)" stroke="#8a6c1c" stroke-dasharray="3 3"/>`+grains(41,60,1.5,3,['#8a6c1c'],'dot').replace(/<circle/g,'<circle clip-path="url(#ipc)"')+`<defs><clipPath id="ipc"><ellipse cx="128" cy="118" rx="44" ry="16"/></clipPath></defs>`+tx(200,148,'current lines',{fs:11})+K(120,14,'induced polarization')),
+charge:()=>{let s='';const r=rng(9);for(let i=0;i<14;i++)for(let j=0;j<6-Math.floor(Math.abs(i-6.5)/2.5);j++){const v=gs(i,8,3.2)*gs(j,3,2.2);const c=v>.6?'#c9452f':v>.35?'#f4b86a':v>.15?'#f2e6a0':'#9ec3da';s+=`<circle cx="${22+i*15}" cy="${40+j*18}" r="8" fill="${c}"/>`}return sw('#eef1f0',s+tx(120,22,'IP pseudosection')+K(120,150,'chargeability'))},
+em:()=>sw('#e6eef0',`<rect y="60" width="240" height="100" fill="#d8c7a2"/><ellipse cx="80" cy="46" rx="54" ry="12" fill="none" stroke="#7a2f12" stroke-width="3"/>`+tx(80,26,'transmitter loop')+`<path d="M60 58 C40 90 60 110 90 104" stroke="#3f7fb0" stroke-dasharray="5 4" fill="none" stroke-width="2"/><polygon points="130,108 200,96 196,124 126,136" fill="#2d3237"/><ellipse cx="163" cy="116" rx="26" ry="8" fill="none" stroke="#f0b46a" stroke-width="2.5"/>`+AR(170,96,190,58,'#d9822b',2.5)+tx(200,150,'conductor',{c:'#fff'})+tx(234,52,'secondary field',{fs:10,a:'end'})+K(70,140,'electromagnetic survey',{fs:11})),
+flight:()=>sw('#e9e5d6',step(24,140,20).map((y,i)=>`<line x1="20" y1="${y}" x2="220" y2="${y}" stroke="#3f7fb0" stroke-width="2"/>`+AR(i%2?200:40,y,i%2?170:70,y,'#3f7fb0',2)).join('')+`<path d="M222 20 l12 4 l-12 4 l3 -4z" fill="#151515"/>`+K(120,154,'airborne survey')),
+flightls:()=>sw('#e9e5d6',step(24,140,20).map(y=>`<line x1="20" y1="${y}" x2="220" y2="${y}" stroke="#3f7fb0" stroke-width="2"/>`).join('')+`<line x1="120" y1="66" x2="120" y2="82" stroke="#d9822b" stroke-width="3"/>`+AR(120,74,120,64,'#d9822b',3)+AR(120,74,120,84,'#d9822b',3)+tx(150,78,'100 m',{a:'start'})+K(120,154,'line spacing')),
+seismic:()=>sw('#e6eef0',bands((x,y)=>y,[40,100,130,160])+`<line x1="0" y1="40" x2="240" y2="40" stroke="#333"/><path d="M30 40 l4 -10 l4 10 l-4 -4z" fill="#b3352a"/>`+[100,140,180,220].map(x=>`<path d="M${x-3} 40 l3 -7 l3 7z" fill="#151515"/><path d="M34 40 L${(34+x)/2} 100 L${x} 40" fill="none" stroke="#7a2f12" stroke-width="1.5"/>`).join('')+tx(34,24,'source')+tx(170,24,'geophones')+tx(206,96,'reflector',{fs:11})+K(100,150,'seismic survey')),
+gcmap:()=>{const b=(cx,cy,r,c)=>{let d='';for(let k=0;k<=24;k++){const a=k/24*6.283,rr=r*(1+.18*Math.sin(3*a)+.1*Math.cos(5*a));d+=(k?'L':'M')+(cx+rr*1.5*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${c}"/>`};return sw('#f1efe6',b(120,78,60,'#f6e7a8')+b(124,76,42,'#f4b86a')+b(128,74,26,'#e9803f')+b(130,72,12,'#c9452f')+tx(130,76,'>500',{fs:10})+tx(30,22,'Cu in soil (ppm)',{a:'start',fs:11})+K(120,152,'geochemical anomaly'))},
+histbg:()=>hist('bg'),histth:()=>hist('th'),stream:()=>stream(),catch:()=>stream('catch'),
+soilgrid:()=>sw('#e8dcc4',step(30,210,20).map(x=>step(26,126,20).map(y=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#5b3a24"/>`).join('')).join('')+`<line x1="30" y1="140" x2="50" y2="140" stroke="#7a2f12" stroke-width="2"/>`+tx(40,152,'50 m',{fs:11})+`<line x1="20" y1="16" x2="220" y2="16" stroke="#333" stroke-dasharray="6 4"/>`+tx(200,12,'baseline',{fs:10})+K(150,152,'soil sampling')),
+halo:()=>sw('#e9e4d8',[[90,58,'#f6efd2'],[66,42,'#f2dfa6'],[44,28,'#eab878'],[22,14,'#2d3237']].map(([a,b,c])=>`<ellipse cx="120" cy="84" rx="${a}" ry="${b}" fill="${c}" stroke="#8a7a5a" stroke-opacity=".5"/>`).join('')+tx(120,88,'ore',{c:'#fff'})+tx(120,48,'As–Sb halo',{fs:11})+K(120,154,'dispersion halo')),
+geomap:()=>geomap(),contact:()=>geomap('contact'),legend:()=>geomap('legend'),unit:()=>geomap('unit'),
+scale:()=>sw('#f5f1e4',`<path d="M10 20 C60 10 90 40 140 30 S220 20 230 40" stroke="#9a6b3c" fill="none"/><path d="M10 50 C70 40 100 70 150 60 S220 50 230 70" stroke="#9a6b3c" fill="none"/>`+[0,1,2,3].map(i=>`<rect x="${30+i*45}" y="100" width="45" height="10" fill="${i%2?'#fff':'#151515'}" stroke="#151515"/>`).join('')+tx(30,124,'0')+tx(75,124,'1')+tx(120,124,'2')+tx(165,124,'3')+tx(210,124,'4 km')+tx(120,88,'1 : 50,000',{b:1,fs:14})+K(120,150,'scale')),
+xsec:()=>{const top=x=>40+18*Math.sin(x/40)-x*0.06;return sw('#e6eef0',`<defs><clipPath id="xs"><path d="${curve(top,0,240,6)} L240,160 L0,160Z"/></clipPath></defs><g clip-path="url(#xs)">${step(-200,260,22).map((x,i)=>`<polygon points="${x},170 ${x+22},170 ${x+102},-10 ${x+80},-10" fill="${LAY[i%LAY.length]}" stroke="#3b3b3b" stroke-opacity=".35"/>`).join('')}</g><path d="${curve(top,0,240,6)}" stroke="#222" stroke-width="2" fill="none"/><line x1="150" y1="${top(150).toFixed(0)}" x2="96" y2="150" stroke="#151515" stroke-width="3"/>`+tx(14,20,'A',{b:1})+tx(226,20,"A'",{b:1})+tx(104,140,'drill hole',{a:'end',fs:11})+K(180,150,'cross-section'))},
+topo:()=>topo(),contour:()=>topo('contour'),
+compass:()=>sw('#ecebe5',`<rect x="40" y="30" width="110" height="110" rx="12" fill="#3d4a4f"/><circle cx="95" cy="85" r="44" fill="#f4f1e8" stroke="#222"/>`+['N','E','S','W'].map((l,i)=>tx(95+34*Math.sin(i*Math.PI/2),89-34*Math.cos(i*Math.PI/2),l,{fs:11})).join('')+`<polygon points="95,50 100,85 95,120 90,85" fill="#b3352a"/><polygon points="95,85 100,85 95,120 90,85" fill="#e9e9e9" stroke="#555"/><path d="M70 85 A25 25 0 0 1 120 85" fill="none" stroke="#2e5f9a" stroke-width="2"/><rect x="150" y="30" width="70" height="110" rx="10" fill="#5d6d73"/><rect x="160" y="40" width="50" height="90" rx="6" fill="#cfe0ea"/>`+tx(185,90,'mirror',{fs:10})+K(95,154,'compass-clinometer',{fs:12})),
+traverse:()=>sw('#f5f1e4',`<path d="M10 40 C60 30 90 60 140 50 S220 40 230 60" stroke="#c9b48a" fill="none"/><path d="M10 110 C70 100 100 130 150 120 S220 110 230 130" stroke="#c9b48a" fill="none"/><path d="M24 140 L60 104 L96 96 L130 70 L170 56 L214 24" stroke="#7a2f12" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>`+[[24,140],[60,104],[96,96],[130,70],[170,56],[214,24]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#7a2f12" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" font-family="Hanken Grotesk,sans-serif">${i+1}</text>`).join('')+tx(180,150,'stations')+K(70,40,'traverse')),
+alter:()=>sw('#ece8df',[[100,64,'#b8cf9a','propylitic'],[70,44,'#efe9c9','phyllic'],[40,25,'#e9a8a0','potassic']].map(([a,b,c])=>`<ellipse cx="120" cy="80" rx="${a}" ry="${b}" fill="${c}" stroke="#555" stroke-opacity=".5"/>`).join('')+tx(120,84,'potassic',{fs:11})+tx(120,46,'phyllic',{fs:11})+tx(120,26,'propylitic',{fs:11})+K(120,154,'alteration')),
+gossan:()=>sw('#d9e8ef',`<path d="M0 160 L0 110 Q70 40 120 36 Q170 40 240 110 L240 160Z" fill="#a9a196"/><path d="M70 66 Q120 24 170 66 Q120 74 70 66Z" fill="#a3442a"/>`+grains(43,40,2,4,['#6e2a17','#d27a3a'],'dot').replace(/<circle/g,'<circle clip-path="url(#gs)"')+`<defs><clipPath id="gs"><path d="M70 66 Q120 24 170 66 Q120 74 70 66Z"/></clipPath></defs><path d="M30 98 Q120 90 210 98" stroke="#3f7fb0" stroke-dasharray="6 4" fill="none" stroke-width="2"/><ellipse cx="120" cy="126" rx="52" ry="18" fill="#6c7378"/>`+tx(214,94,'water table',{fs:10})+tx(120,130,'sulfides',{c:'#fff'})+tx(180,40,'iron oxides',{fs:11})+K(60,30,'gossan')),
+float:()=>sw('#d9e8ef',`<path d="M0 160 L0 40 L60 30 L240 130 L240 160Z" fill="#b8ad97"/><path d="M20 38 L40 36 L48 60 L26 62Z" fill="#f1efe6" stroke="#666"/>`+[[80,62,8],[110,78,7],[140,94,9],[170,108,6],[200,122,8]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y-r}" rx="${r+3}" ry="${r}" fill="#efe9d6" stroke="#666"/>`).join('')+AR(190,140,100,96,'#7a2f12',2.5)+tx(36,24,'source vein')+tx(150,150,'trace uphill',{fs:11})+K(150,64,'float')),
+bands:()=>sw('#f2f4f6',(()=>{const u=++U;return `<defs><linearGradient id="sp${u}"><stop offset="0" stop-color="#5b3fd0"/><stop offset=".33" stop-color="#2f9be0"/><stop offset=".55" stop-color="#3cc06a"/><stop offset=".75" stop-color="#f3d23a"/><stop offset="1" stop-color="#e0402f"/></linearGradient></defs><rect x="20" y="100" width="40" height="14" fill="url(#sp${u})"/>`})()+`<line x1="20" y1="114" x2="230" y2="114" stroke="#333"/>`+[[22,8,'B1'],[34,8,'B2'],[46,8,'B3'],[74,18,'NIR'],[150,22,'SWIR1'],[190,26,'SWIR2']].map(([x,w,l])=>`<rect x="${x}" y="50" width="${w}" height="50" fill="rgba(46,95,154,.55)" stroke="#2e5f9a"/>`+tx(x+w/2,x<60?44-((x-22)/12)*10:44,l,{fs:10})).join('')+tx(20,132,'0.4',{fs:10})+tx(120,132,'1.4',{fs:10})+tx(234,132,'2.5 µm',{fs:10,a:'end'})+K(120,152,'spectral band')),
+spectrum:()=>spec(),absorb:()=>spec('abs'),
+fcc:()=>sw('#f2f2ee',[['NIR','#ddd'],['Red','#888'],['Green','#aaa']].map(([l,c],i)=>`<rect x="14" y="${12+i*44}" width="44" height="36" fill="${c}"/><rect x="24" y="${20+i*44}" width="20" height="16" fill="${i===0?'#f4f4f4':'#555'}"/>`+tx(80,34+i*44,['→ R','→ G','→ B'][i],{fs:11})).join('')+`<rect x="120" y="30" width="100" height="90" fill="#6b8fb0"/><path d="M140 50 h50 v40 h-50z" fill="#d0333a"/>`+tx(170,136,'vegetation shows red',{fs:11})+K(120,152,'false color composite',{fs:11})),
+res:()=>pix('res'),pixel:()=>pix(),
+dem:()=>{let s='';for(let j=0;j<12;j++){let d='';for(let i=0;i<=24;i++){const x=10+i*9+j*3,h=40*gs(i,10,5)*gs(j,6,3.5)+16*gs(i,18,3)*gs(j,3,2);d+=(i?'L':'M')+x+','+(140-j*8-h).toFixed(1)}s+=`<path d="${d}" fill="none" stroke="${j%2?'#2e7d6f':'#3aa6a0'}" stroke-width="1.3"/>`}return sw('#eef2f1',s+K(120,154,'digital elevation model',{fs:12}))},
+lineament:()=>sw('#e9e2cf',step(20,220,24).map((x,i)=>`<path d="M${x} 160 C${x+6} 120 ${x-8} 90 ${x+4} ${40+i*3}" stroke="#3f7fb0" fill="none" stroke-width="1.4"/>`).join('')+`<line x1="10" y1="150" x2="230" y2="20" stroke="#7a2f12" stroke-width="3.5" stroke-dasharray="12 6"/>`+tx(60,30,'map view',{fs:11})+K(160,104,'lineament')),
+drone:()=>sw('#dfeef5',`<rect x="100" y="40" width="40" height="18" rx="6" fill="#3d4a4f"/><line x1="70" y1="36" x2="170" y2="62" stroke="#3d4a4f" stroke-width="4"/><line x1="70" y1="62" x2="170" y2="36" stroke="#3d4a4f" stroke-width="4"/>`+[[70,34],[170,34],[70,64],[170,64]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="4" fill="rgba(60,70,80,.45)"/>`).join('')+`<path d="M110 60 L60 150 L180 150 L130 60Z" fill="rgba(217,130,43,.25)" stroke="#d9822b" stroke-dasharray="5 4"/>`+tx(120,140,'camera footprint',{fs:11})+K(200,24,'drone')),
+grab:()=>smp('grab'),chip:()=>smp('chip'),channel:()=>smp('channel'),
+trench:()=>sw('#d9e8ef',`<rect y="50" width="240" height="30" fill="#7a5a3e"/><rect y="80" width="240" height="80" fill="#9aa3a3"/><path d="M70 50 L80 104 L160 104 L170 50Z" fill="#d9e8ef"/><path d="M80 104 L160 104" stroke="#5b3a24" stroke-width="4"/>`+tx(30,68,'soil',{c:'#fff'})+tx(30,124,'bedrock',{a:'start'})+tx(120,120,'exposed floor',{fs:11})+K(120,36,'trench')),
+drill:()=>sw('#dfeef5',`<rect y="70" width="240" height="90" fill="#c9b48a"/><polygon points="60,70 72,10 84,70" fill="none" stroke="#b3352a" stroke-width="3"/><rect x="50" y="62" width="44" height="10" fill="#555"/><line x1="72" y1="72" x2="150" y2="150" stroke="#151515" stroke-width="3"/><polygon points="146,146 156,150 152,156" fill="#9ecbe0"/>`+tx(178,140,'diamond bit',{fs:11})+tx(170,92,'drill hole',{fs:11})+K(160,30,'diamond drilling')),
+core:()=>sw('#ecebe5',[0,1,2].map(i=>`<rect x="${20+i*70}" y="${60+i*6}" width="58" height="28" rx="14" fill="#8f9aa2"/><ellipse cx="${20+i*70+58}" cy="${74+i*6}" rx="7" ry="14" fill="#b4bec4" stroke="#555"/>`).join('')+`<line x1="40" y1="60" x2="40" y2="88" stroke="#d9822b" stroke-width="2"/>`+tx(40,52,'cut line',{fs:10})+K(120,140,'drill core')),
+corebox:()=>sw('#ecebe5',`<rect x="14" y="20" width="212" height="110" fill="#b0884f" stroke="#6d5330"/>`+[0,1,2,3,4].map(j=>`<rect x="20" y="${26+j*20}" width="200" height="16" fill="#8f9aa2"/>`+step(60,200,40).map(x=>`<line x1="${x+j*3}" y1="${26+j*20}" x2="${x+j*3+4}" y2="${42+j*20}" stroke="#555"/>`).join('')).join('')+`<rect x="196" y="66" width="22" height="16" fill="#fff"/>`+tx(207,78,'84.2',{fs:9})+K(120,150,'core box')),
+interval:()=>sw('#f2f2ee',`<rect x="60" y="10" width="30" height="140" fill="#b5c6c8" stroke="#555"/><rect x="60" y="56" width="30" height="50" fill="#c9a53c"/>`+step(10,150,20).map((y,i)=>`<line x1="54" y1="${y}" x2="60" y2="${y}" stroke="#333"/>`+tx(48,y+4,i*20+'',{a:'end',fs:10})).join('')+`<path d="M98 56 h10 v50 h-10" fill="none" stroke="#7a2f12" stroke-width="3"/>`+tx(116,84,'40 m @ 1.2% Cu',{a:'start'})+tx(30,154,'depth (m)',{a:'start',fs:10})+K(170,40,'interval')),
+qc:()=>{const pts=[0,.4,-.6,1.1,.2,-.3,.8,-1.2,3.4,.1,-.5,.6,-.2,.9,-.8];return sw('#f2f2ee',[[80,'#333',''],[50,'#3aa6a0','5 4'],[110,'#3aa6a0','5 4'],[35,'#b3352a','3 3'],[125,'#b3352a','3 3']].map(([y,c,d])=>`<line x1="20" y1="${y}" x2="230" y2="${y}" stroke="${c}" stroke-dasharray="${d}" stroke-width="1.6"/>`).join('')+pts.map((p,i)=>`<circle cx="${30+i*13.5}" cy="${(80-p*15).toFixed(0)}" r="4" fill="${Math.abs(p)>3?'#b3352a':'#145f66'}"/>`).join('')+tx(232,77,'mean',{a:'end',fs:10})+tx(232,32,'+3SD',{a:'end',fs:10})+tx(140,18,'failure',{fs:10})+K(90,150,'QA/QC'))}
+});
+Object.assign(D, {
+  opBench: () => sw('#e6f0ed',
+    '<desc>A section through an open pit. An arrow points to the level step between two sloping faces.</desc>' +
+    P('0,32 44,32 67,67 105,67 128,102 167,102 189,134 240,134 240,160 0,160','#baa17d') +
+    '<path d="M67 67H105" fill="none" stroke="#bc5d28" stroke-width="5"/>' +
+    AR(153,38,88,63) + tx(34,146,'pit wall',{fs:10}) + K(169,31,'bench')),
+  opHaulRoad: () => sw('#d8dfc9',
+    '<desc>A map shows a wide winding route between a loading area and a dump, with a truck on the route.</desc>' +
+    '<path d="M-8 103Q28 50 74 77T146 82T246 38" fill="none" stroke="#61594b" stroke-width="29"/>' +
+    '<path d="M-8 103Q28 50 74 77T146 82T246 38" fill="none" stroke="#bea77b" stroke-width="24"/>' +
+    '<g transform="translate(105 87)"><rect x="-13" y="-8" width="23" height="15" rx="2" fill="#c78225" stroke="#50412e"/><rect x="10" y="-6" width="7" height="11" fill="#405967"/><path d="M-9 -9h6m4 0h6m-16 18h6m4 0h6" stroke="#333" stroke-width="3"/></g>' +
+    tx(45,38,'loading area',{fs:11}) + tx(210,83,'dump',{fs:11}) + AR(128,121,136,99) + K(111,139,'haul road')),
+  opStockpile: () => sw('#e8efef',
+    '<desc>A conveyor discharges broken rock onto a conical pile in a storage yard.</desc>' +
+    '<path d="M0 128H240" stroke="#646760" stroke-width="3"/>' +
+    P('64,127 86,114 109,100 137,78 147,76 170,94 192,109 221,127','#b58b57') +
+    '<path d="M0 95L136 39" stroke="#566568" stroke-width="7"/><path d="M27 85v42m72-71v71" stroke="#657677" stroke-width="3"/>' +
+    '<g fill="#a97843"><circle cx="138" cy="49" r="3"/><circle cx="142" cy="59" r="2"/><circle cx="146" cy="68" r="3"/></g>' +
+    tx(48,55,'conveyor',{fs:10}) + AR(205,62,171,99) + K(201,51,'stockpile')),
+  opStope: () => sw('#c0b7a3',
+    '<desc>A section underground shows a large irregular excavated void between two narrow access levels.</desc>' +
+    '<path d="M0 43H240M0 125H240" fill="none" stroke="#645d51" stroke-width="12"/>' +
+    '<path d="M0 43H240M0 125H240" fill="none" stroke="#eef1e9" stroke-width="8"/>' +
+    P('87,47 148,47 153,58 140,81 150,100 139,121 80,121 91,103 85,91 96,68','#edf1ea') +
+    tx(27,32,'level 1',{fs:10}) + tx(31,147,'level 2',{fs:10}) + AR(186,82,144,82) + K(209,86,'stope')),
+  metCrusher: () => sw('#e9efeb',
+    '<desc>Two angled jaws narrow towards a discharge opening. The rocks leaving the opening are smaller than the feed rocks.</desc>' +
+    P('54,37 69,31 110,111 99,120','#677477') + P('183,34 167,30 128,111 140,120','#677477') +
+    P('99,23 111,15 125,21 121,35 106,37','#b48252') + P('133,45 145,39 152,50 145,61 132,56','#be9468') +
+    P('106,62 116,53 128,62 121,74 109,75','#ab7e57') + P('116,87 124,82 132,90 125,98 117,96','#c2976a') +
+    '<g fill="#a5794e"><circle cx="114" cy="126" r="3"/><circle cx="122" cy="132" r="3"/><circle cx="128" cy="122" r="2.5"/></g>' +
+    tx(32,23,'feed',{fs:11}) + AR(52,20,94,22) + K(51,105,'crusher') + tx(162,147,'smaller particles',{fs:11})),
+  metBallMill: () => sw('#e4ecec',
+    '<desc>In a rotating circular shell, steel balls and rock particles form a bed that rises along one side.</desc>' +
+    '<circle cx="109" cy="78" r="59" fill="#a3b4b6" stroke="#4b646a" stroke-width="4"/><circle cx="109" cy="78" r="50" fill="#e9e8df"/>' +
+    '<path d="M63 98Q76 113 90 106T157 65A50 50 0 0 1 63 98Z" fill="#ae8e64"/>' +
+    [[86,111,5],[97,113,6],[110,111,5],[122,105,6],[132,98,5],[141,89,5],[148,77,4]].map(([x,y,r]) =>
+      `<circle cx="${x}" cy="${y}" r="${r}" fill="#526669" stroke="#314748"/>`).join('') +
+    '<path d="M44 62Q48 36 69 23" fill="none" stroke="#46595a" stroke-width="2"/>' + AR(60,29,69,23) +
+    tx(190,121,'steel balls',{fs:10}) + AR(168,115,141,100) + K(178,31,'ball mill')),
+  metFlotation: () => sw('#e4eeeb',
+    '<desc>Bubbles rise through a tank of slurry, carrying attached particles into a froth that spills over the rim.</desc>' +
+    '<path d="M31 36v92h133V36" fill="#a9c5be" stroke="#516366" stroke-width="4"/><path d="M31 50Q64 41 98 48T164 45" fill="none" stroke="#d9a36a" stroke-width="9"/>' +
+    [[62,106],[68,89],[69,71],[94,99],[99,76],[104,58],[132,91],[136,65]].map(([x,y]) =>
+      `<circle cx="${x}" cy="${y}" r="5" fill="#e2f7f7" stroke="#639192"/><circle cx="${x+4}" cy="${y-4}" r="2.2" fill="#a2643c"/>`).join('') +
+    AR(162,45,197,49,'#b07843') + tx(196,32,'froth',{fs:11}) + tx(201,99,'bubbles',{fs:11}) +
+    AR(178,93,143,89) + K(97,148,'flotation')),
+  metThickener: () => sw('#e6efed',
+    '<desc>A settling tank sends clear liquid over the rim and a denser stream out of its conical base.</desc>' +
+    P('31,43 197,43 197,88 115,118 31,88','#b7d7d6') + P('34,81 195,81 195,87 115,115 34,87','#b49b74') +
+    '<path d="M85 13v40" stroke="#6d7a78" stroke-width="5"/><path d="M114 53v39m-44-5 44 6 42-6" fill="none" stroke="#626960" stroke-width="2"/>' +
+    AR(198,46,227,46,'#48878c') + AR(115,117,115,143,'#8b714f') +
+    tx(52,22,'feed',{fs:10}) + tx(208,30,'water',{fs:10}) + tx(156,143,'solids-rich',{fs:10}) + K(66,149,'thickener'))
+});
+
+const dcount={};T.forEach(t=>{if(t.d)dcount[t.d]=(dcount[t.d]||0)+1});
+const plate=(t,hide,cap)=>t&&t.d&&D[t.d]?`<figure class="plate${hide?' hidekey':''}"><svg viewBox="0 0 240 160" role="img" aria-label="Diagram">${D[t.d]()}</svg>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`:'';
+const PICS=T.filter(t=>t.d&&dcount[t.d]===1&&D[t.d]);
+
+/* ================= READINGS ================= */
+const R=[
+{cat:'m',title:'Logging core from a copper prospect',fig:'hardness',figcap:'Mohs hardness scale used in the core shed.',text:[
+'Hole DDH-07 was drilled into a porphyry copper prospect. Near surface, bright green [[malachite]] coats fractures in the oxidized rock. Just below the water table the core shows supergene [[chalcocite]], and deeper still the primary sulfides appear: [[chalcopyrite]], [[bornite]] and abundant [[pyrite]].',
+'Logging geologists separate the sulfides with simple tests. Pyrite has a [[hardness]] of about 6 and cannot be scratched by a steel knife, whereas chalcopyrite (about 3.5) scratches easily. Bornite is recognized by its purple-blue [[tarnish]], and all three minerals have a metallic [[luster]] and a dark [[streak]].',
+'The [[gangue]] is mainly [[quartz]] and [[calcite]]. Calcite fizzes in dilute acid and breaks along three [[cleavage]] planes, while quartz shows a curved, conchoidal [[fracture]]. Chalcopyrite is the main [[ore mineral]]; in the deepest samples, black [[magnetite]] makes the core stick to a hand magnet.'],
+mc:[['Where is malachite found in the hole?',['On fractures near surface','Only in the deepest samples','Inside calcite crystals','Together with magnetite'],0],
+['Which mineral is recognized by its purple-blue tarnish?',['Bornite','Pyrite','Quartz','Chalcocite'],0],
+['What makes the deepest core stick to a magnet?',['Magnetite','Calcite','Malachite','Chalcopyrite'],0]],
+tf:[['Chalcopyrite is harder than pyrite.',false],['Calcite reacts with dilute acid.',true],['Quartz breaks along three cleavage planes.',false]],
+gap:{extra:['streak','bornite'],items:[['Pyrite and chalcopyrite are separated by their ___.',['hardness']],['Quartz and calcite form the ___ in this hole.',['gangue']],['All three sulfides have a metallic ___.',['luster','lustre']],['Supergene ___ occurs just below the water table.',['chalcocite']]]},
+match:['streak','tarnish','cleavage','fracture']},
+{cat:'r',title:'A traverse through an ophiolite',fig:'dike',figcap:'A dike cutting layered host rocks.',text:[
+'Along the wadi, the first [[outcrop]] is dark [[peridotite]], an ultramafic [[igneous rock]] made mostly of [[olivine]] and [[pyroxene]]. Much of the olivine has altered to [[serpentine]], and small black pods of [[chromite]] stand out on the [[weathering]] surface.',
+'Higher in the section, coarse-grained [[gabbro]] is cut by hundreds of vertical [[dike]]s that once fed the eruptions above. At the top, pillow [[basalt]] has a very fine [[grain size]] because the lava cooled quickly on the sea floor.',
+'At the base of the ophiolite, rocks that were heated and sheared during emplacement are now [[schist]], a [[metamorphic rock]] with shiny mica. In the foothills, the volcanic rocks are covered by [[limestone]], a [[sedimentary rock]] full of fossil shells.'],
+mc:[['What has much of the olivine altered to?',['Serpentine','Chromite','Gabbro','Schist'],0],
+['What was the role of the vertical dikes?',['They fed the eruptions above','They formed the base of the ophiolite','They weathered into chromite','They deposited the limestone'],0],
+['Why is the basalt fine-grained?',['The lava cooled quickly','It cooled slowly at depth','It was metamorphosed','It contains fossil shells'],0]],
+tf:[['Chromite appears as black pods in the peridotite.',true],['Gabbro is finer-grained than basalt.',false],['The limestone lies below the peridotite.',false]],
+gap:{extra:['sill','granite'],items:[['Peridotite is made mostly of olivine and ___.',['pyroxene']],['Vertical sheets of igneous rock that cut the gabbro are called ___.',['dikes','dike','dykes','dyke']],['Schist is a ___ rock.',['metamorphic']],['The first ___ along the wadi is peridotite.',['outcrop']]]},
+match:['gabbro','basalt','schist','limestone']},
+{cat:'s',title:'Mapping structures in a limestone ridge',fig:'normal',figcap:'Cross-section of a normal fault.',text:[
+'On the ridge, the [[bedding]] has a [[strike]] of north–south and a [[dip]] of 35° to the east. To the west, the layers bend into a large [[anticline]]; its [[hinge]] is rounded and both [[limb]]s dip away from the core, where the oldest beds are exposed. Further east, a tighter [[syncline]] has a gentle [[plunge]] to the south.',
+'A [[normal fault]] cuts the eastern limb: the [[hanging wall]] has moved down relative to the [[footwall]]. The fault plane carries [[slickensides]] that show the direction of slip, and a soft clay [[fault gouge]] up to 20 cm thick. Several parallel normal faults have produced a small [[horst]] and [[graben]] system in the valley.',
+'The range front, in contrast, is a [[thrust fault]] that pushed older rocks up and over younger ones. Vertical [[joint]] sets cross the limestone without any offset. At the base of the ridge, an [[unconformity]] separates the limestone from older, folded rocks.'],
+mc:[['In which direction do the beds dip?',['To the east','To the west','To the north','They are horizontal'],0],
+['What is exposed in the core of the anticline?',['The oldest beds','The youngest beds','Fault gouge','The unconformity'],0],
+['What do the slickensides show?',['The direction of slip','The age of the beds','The thickness of the gouge','The position of the unconformity'],0]],
+tf:[['In the normal fault, the hanging wall moved up.',false],['The joints show no offset.',true],['The thrust fault placed older rocks over younger rocks.',true]],
+gap:{extra:['horst','hinge'],items:[['A down-dropped block between two normal faults is a ___.',['graben']],['The soft clay along the fault plane is called fault ___.',['gouge','fault gouge']],['The syncline has a gentle ___ to the south.',['plunge']],['An ___ separates the limestone from older, folded rocks.',['unconformity']]]},
+match:['hinge','limb','horst','strike']}];
+
+R.push(
+{unit:2,cat:'gp',title:'From satellite image to drill target',fig:'ip',figcap:'Electrode array of a ground IP survey.',text:[
+'The exploration team started with [[remote sensing]]. A [[satellite image]] from a [[multispectral]] sensor was processed with a [[band ratio]] to highlight clay alteration, and a shaded [[digital elevation model]] revealed a northeast-trending [[lineament]] across the area. With a [[spatial resolution]] of 15 meters, each [[pixel]] was too large to resolve small outcrops.',
+'Next, an [[airborne survey]] was flown with a [[line spacing]] of 100 meters. The [[magnetic survey]] showed a circular [[magnetic anomaly]] over a buried intrusion, while the [[radiometric survey]] detected high potassium, consistent with potassic alteration.',
+'On the ground, an [[induced polarization]] survey measured [[chargeability]] and [[resistivity]] along six lines. A 3D [[inversion]] of the data produced a chargeable shell around the intrusion, the typical pyrite halo of a porphyry system. Finally, an [[electromagnetic survey]] found no strong [[conductor]], so massive sulfides were considered unlikely.'],
+mc:[['What did the band ratio highlight?',['Clay alteration','Magnetite','Massive sulfides','The drainage network'],0],
+['Why could small outcrops not be resolved in the image?',['Each pixel was too large','The image was cloudy','The sensor was hyperspectral','The line spacing was too wide'],0],
+['What did the 3D inversion of the IP data show?',['A chargeable shell around the intrusion','A strong conductor','A dense body at depth','A new lineament'],0]],
+tf:[['The magnetic anomaly was detected by the airborne survey.',true],['The radiometric survey detected low potassium.',false],['The electromagnetic survey found a strong conductor.',false]],
+gap:{extra:['conductor','reflectance'],items:[['A northeast-trending ___ crosses the area.',['lineament']],['The IP survey measured ___ and resistivity.',['chargeability']],['A 3D ___ of the data produced a model of the subsurface.',['inversion']],['Each ___ of the image covers 15 by 15 meters.',['pixel']]]},
+match:['band ratio','magnetic anomaly','conductor','spatial resolution']},
+{unit:2,cat:'gc',title:'Following a geochemical trail',fig:'stream',figcap:'Stream sediment sample sites in a drainage network.',text:[
+'In the first stage, [[stream sediment sampling]] covered 400 square kilometers. Each [[sample]] represented a [[catchment]] of about five square kilometers. Results of [[multi-element analysis]] showed copper well above [[background]] in two drainages, together with molybdenum, a useful [[pathfinder element]].',
+'The team then started [[soil sampling]] on a 50-meter grid upstream. Values above a [[threshold]] of 150 [[parts per million]] copper defined a [[geochemical anomaly]] 800 meters long, surrounded by a wider [[dispersion halo]] of zinc.',
+'To make the data reliable, the [[QA/QC]] program inserted a [[blank]], a [[duplicate]] and a [[certified reference material]] in every batch of twenty samples. All samples followed a documented [[chain of custody]] to the laboratory, where [[sample preparation]] included drying, crushing and pulverizing. Gold was analyzed by [[fire assay]] with a [[detection limit]] of 0.005 grams per tonne.'],
+mc:[['What did each stream sediment sample represent?',['A catchment of about five square kilometers','A single outcrop','One drill interval','One soil pit'],0],
+['Which element was used as a pathfinder?',['Molybdenum','Copper','Gold','Zinc'],0],
+['How often were control samples inserted?',['In every batch of twenty samples','Once per drill hole','Only at the end of the program','They were not used'],0]],
+tf:[['Soil sampling was done on a 50-meter grid.',true],['The zinc halo is narrower than the copper anomaly.',false],['Gold was analyzed with a portable XRF.',false]],
+gap:{extra:['grade','duplicate'],items:[['Values above the ___ were considered anomalous.',['threshold']],['A ___ has negligible target analyte content and helps detect contamination.',['blank']],['The chain of ___ records who handled the samples.',['custody']],['Drying, crushing and pulverizing are steps of sample ___.',['preparation']]]},
+match:['pathfinder element','background','duplicate','detection limit']},
+{unit:2,cat:'mp',title:'Mapping a gossan and drilling the target',fig:'geomap',figcap:'A simple geological map with its legend.',text:[
+'Before going to the field, the geologist prepared a [[base map]] at a [[scale]] of 1:5,000 from a [[topographic map]] and planned each [[traverse]] across the main structures. Positions were recorded with a [[GPS]], and orientations were measured with a [[compass-clinometer]].',
+'On a hilltop, a red [[gossan]] covered an area of 300 by 200 meters, and mineralized [[float]] found downslope was traced back to it. The [[mapping]] showed a sharp [[contact]] between a porphyritic intrusion and limestone, and strong phyllic [[alteration]] in the intrusion. All observations were written in the [[field notebook]] and later drawn on the [[geological map]].',
+'A [[trench]] was dug across the gossan, and a [[channel sample]] was cut every two meters along its floor. Two holes were then drilled by [[diamond drilling]]. During [[logging]], the geologist measured [[core recovery]] and marked each [[interval]] for sampling; the best result was 1.1% copper over 36 meters of [[drill core]]. A [[cross-section]] through both holes showed the dip of the mineralized zone.'],
+mc:[['Which tool was used to measure orientations?',['A compass-clinometer','A GPS','A magnetometer','A portable XRF'],0],
+['Where was the mineralized float found?',['Downslope from the gossan','Inside the trench','In the drill core','On top of the gossan'],0],
+['What did the cross-section show?',['The dip of the mineralized zone','The scale of the base map','The color of the gossan','The core recovery'],0]],
+tf:[['The base map was prepared at a scale of 1:5,000.',true],['The contact between the intrusion and the limestone was gradual.',false],['Channel samples were cut along the floor of the trench.',true]],
+gap:{extra:['legend','trench'],items:[['Positions were recorded with a ___.',['GPS']],['Loose mineralized rocks found downslope are called ___.',['float']],['Before sampling, each ___ of core was marked.',['interval']],['The geologist planned each ___ across the main structures.',['traverse']]]},
+match:['gossan','contact','core recovery','logging']}
+);
+R.push(
+  {
+    unit: 3, cat: 'op', title: 'Tracing an ore delivery', fig: 'opStockpile',
+    figcap: 'A conveyor builds a storage pile. The delivery record below describes a separate truck-fed pile.',
+    text: [
+      'At the start of the day shift, the [[grade control]] geologist marked two loading areas on the same [[bench]]. Trucks carried ore from the eastern [[working face]] to the north [[stockpile]]. Material from the western face was classified as [[waste rock]] and went to the west dump.',
+      'Before lunch, eight trucks each delivered one load of ore. Each truck reported a [[payload]] of 75 tonnes. The stockpile received 600 tonnes. The [[haul road]] stayed open, and no loads went directly from the pit to the plant.',
+      'One delivery ticket showed the correct mass but lacked a destination. The [[dispatch]] log confirmed that the load was part of the eight deliveries to the north pile. At the [[shift handover]], the outgoing supervisor asked the incoming crew to correct the ticket. Counting the ticket as an extra load would overstate the ore delivered.'
+    ],
+    mc: [
+      ['Where did the ore from the eastern face go?', ['To the north stockpile', 'Directly to the plant', 'To the west dump', 'To an underground level'], 0],
+      ['What did the incomplete ticket lack?', ['The destination', 'The payload', 'The number of trucks in the fleet', 'The ore classification'], 0],
+      ['Why should the crew avoid adding another 75 tonnes?', ['The load was already in the dispatch total', 'The road was closed', 'The truck was empty', 'Every load went to the dump'], 0]
+    ],
+    tf: [
+      ['Ore and waste rock came from different faces on the same bench.', true],
+      ['Eight ore loads went directly to the plant.', false],
+      ['The incoming crew was asked to correct a delivery ticket.', true]
+    ],
+    gap: {
+      extra: ['downtime', 'stope'],
+      items: [
+        ['The mass carried by each truck was its ___.', ['payload']],
+        ['The trucks used the ___ between the pit and the pile.', ['haul road']],
+        ['The ___ log identified the missing destination.', ['dispatch']],
+        ['The crews discussed the ticket at the ___.', ['shift handover', 'shift handoff']]
+      ]
+    },
+    match: ['bench', 'working face', 'stockpile', 'waste rock']
+  },
+  {
+    unit: 4, cat: 'met', title: 'Where did the copper go?', fig: 'metFlotation',
+    figcap: 'Selected mineral particles rise with bubbles and leave the flotation cell in the froth.',
+    text: [
+      'A training plant treated 1,000 dry tonnes of sulfide ore in a complete test run. The [[head grade]] was 1.0% copper, so the [[plant feed]] contained 10 tonnes of copper. A [[crusher]] reduced the rock size before a [[ball mill]] ground the ore.',
+      'The ground ore entered the [[flotation]] circuit as a [[slurry]]. The circuit produced 36 dry tonnes of [[concentrate]] at 25% copper. That product contained 9 tonnes of copper. The remaining 964 dry tonnes left as [[tailings]], carrying 1 tonne of copper.',
+      'The test started and ended with the same amount of material in the circuit. The engineer checked the dry-solids [[mass balance]]: 36 plus 964 equals 1,000 tonnes. To report [[copper recovery]] to concentrate, she divided the copper in the concentrate by the copper in the feed. Her report listed two different results: concentrate grade, 25% copper; copper recovery, 90%.'
+    ],
+    mc: [
+      ['How much copper entered the test?', ['10 tonnes', '1 tonne', '36 tonnes', '1,000 tonnes'], 0],
+      ['Which calculation gives the copper recovered to concentrate, in tonnes?', ['36 × 0.25', '1,000 × 0.25', '36 × 0.01', '964 × 0.25'], 0],
+      ['What does 90% describe in this report?', ['The share of feed copper recovered to concentrate', 'The copper grade of the concentrate', 'The share of feed solids sent to concentrate', 'The copper grade of the tailings'], 0]
+    ],
+    tf: [
+      ['The feed and both products are reported on a dry basis.', true],
+      ['The concentrate contained 25 tonnes of copper.', false],
+      ['One tonne of copper left the circuit in the tailings.', true]
+    ],
+    gap: {
+      extra: ['thickener', 'leaching'],
+      items: [
+        ['The ___ ground ore after the crusher.', ['ball mill']],
+        ['The ground ore and water formed a ___.', ['slurry']],
+        ['Bubbles carried selected particles upward during ___.', ['flotation', 'froth flotation']],
+        ['The engineer added the two dry product masses to check the ___.', ['mass balance']]
+      ]
+    },
+    match: ['head grade', 'concentrate', 'tailings', 'copper recovery']
+  }
+);
+
+R.forEach(r=>{if(!r.unit)r.unit=1});
+/* ================= STATE ================= */
+const store={get(k,d){try{const v=localStorage.getItem('geoEng2.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('geoEng2.'+k,JSON.stringify(v))}catch(e){}}};
+let lv=store.get('lv',{}),rev=store.get('rev',[]),best=store.get('best',{});
+let mode='case',cat='all',S=null,RS=null,unit=store.get('unit',1);if(!UNITS[unit])unit=1;
+const UT=()=>T.filter(t=>UNITS[unit].cats.includes(t.cat)),UR=()=>R.filter(r=>r.unit===unit),URev=()=>UT().filter(t=>rev.includes(t.en));
+const $=s=>document.querySelector(s),stage=$('#stage');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function matchList(input,list){const x=norm(input),ok=list.map(norm);if(ok.includes(x))return 'ok';return ok.some(o=>o.length>=4&&lev(x,o)<=1)?'near':'bad'}
+const match=(input,t)=>matchList(input,[t.en,...t.alt]);
+const L=t=>lv[t.en]||0;
+
+/* ================= SPEECH ================= */
+const hasTTS='speechSynthesis' in window;
+function say(text){if(!hasTTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),acc=$('#accent').value;u.lang=acc;u.rate=+$('#rate').value;
+const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.lang.replace('_','-')===acc)||vs.find(v=>v.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+if(hasTTS){try{speechSynthesis.getVoices()}catch(e){}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+/* ================= PROGRESS ================= */
+function bump(t,good){const v=L(t);lv[t.en]=good?Math.min(5,v+1):Math.max(0,v-1);
+if(good){if(lv[t.en]>=2)rev=rev.filter(e=>e!==t.en)}else if(!rev.includes(t.en))rev.push(t.en);store.set('lv',lv);store.set('rev',rev);renderTop()}
+function pct(list){return list.length?Math.round(100*list.reduce((s,t)=>s+Math.min(3,L(t)),0)/(3*list.length)):0}
+const ringArc=(p,r)=>`${(2*Math.PI*r*p/100).toFixed(1)} 400`;
+function renderTop(){$('#utabs').innerHTML=Object.keys(UNITS).map(u=>`<button class="utab" data-u="${u}" aria-pressed="${+u===unit}">Tema ${u} · ${UNITS[u].name}</button>`).join('');$('#usub').textContent='Inglés técnico para minería, geología y metalurgia. Tema '+unit+': '+UNITS[unit].name.toLowerCase()+'.';const p=pct(UT());$('#gArc').setAttribute('stroke-dasharray',ringArc(p,50));$('#gPct').textContent=p+'%';
+$('#gMast').textContent=UT().filter(t=>L(t)>=3).length+' / '+UT().length;$('#gRev').textContent=URev().length;$('#gRead').textContent=UR().filter(r=>(best[R.indexOf(r)]||0)>=80).length+' / '+UR().length;
+$('#trays').innerHTML=UNITS[unit].cats.map(c=>{const ts=T.filter(t=>t.cat===c),q=pct(ts);return `<div class="tray"><div class="tt"><span>${CATS[c]} · ${ts.length} términos</span><b>${q}%</b></div><div class="cells">${ts.map(t=>{const l=Math.min(3,L(t));return `<i title="${esc(t.en)}" style="${l?`background:${l===3?CCOL[c]:'rgba(255,255,255,'+(l===1?.3:.6)+')'};border-color:${l===3?CCOL[c]:'rgba(255,255,255,.3)'}`:''}"></i>`}).join('')}</div></div>`}).join('');
+const ch=document.querySelector('[data-c=rev]');if(ch)ch.lastChild.textContent='Repaso ('+URev().length+')'}
+
+// Each case pairs a short job document with decisions and a spoken or written handover.
+const fieldCases = {
+  1: {
+    title: 'Describe a vein in drill core', document: 'Core log · GH-04',
+    goal: 'Describe una observación y separa la interpretación geológica.',
+    headers: ['Depth', 'Observation'], rows: [['42.0 m','Narrow quartz vein, 8 mm thick'],['42.3 m','Small brassy grains; mineral identity unconfirmed']],
+    decisions: [
+      {prompt:'Which sentence belongs in the observation column?', options:['The grains are definitely gold.','Small brassy grains occur at 42.3 m.','The vein is economically mineable.'], answer:1, why:'El color y la profundidad están registrados. La identidad de los granos sigue pendiente.'},
+      {prompt:'Build the description in natural English.', options:['A quartz narrow vein','A vein narrow quartz','A narrow quartz vein'], answer:2, why:'El sustantivo principal va al final. Narrow describe el ancho y quartz indica la composición.'}
+    ],
+    sound:'El sonido /θ/ de thick', soundTip:'Apoya suavemente la punta de la lengua entre los dientes y deja pasar aire. En thick se oye /θ/ y en tick se oye /t/.', sounds:['thick','tick','Eight millimetres thick.'],
+    pattern:'Observación e interpretación', patternTip:'Usa el presente para describir la muestra y may para una identificación tentativa.', patternExample:'The vein contains brassy grains. They may be pyrite.',
+    task:'Entrega al geólogo el dato de espesor, la profundidad de los granos y la identificación pendiente.', model:'The quartz vein is eight millimetres thick. Brassy grains occur at 42.3 metres. Their identity still needs to be confirmed.', checks:['Describí el espesor con su unidad.','Ubiqué los granos.','Dejé clara la incertidumbre.']
+  },
+  2: {
+    title:'Report a drill intercept', document:'Assay summary · DDH-12',
+    goal:'Comunica una intersección sin confundir longitud perforada con espesor verdadero.',
+    headers:['From','To','Copper grade'], rows:[['120 m','140 m','0.85% Cu']], note:'Distances measured along the hole. The angle between the hole and the mineralized zone is unknown.',
+    decisions:[
+      {prompt:'Which statement can you support?',options:['True thickness is 20 m.','The hole intersected 20 m of mineralization.','The entire deposit grades 0.85% Cu.'],answer:1,why:'140 − 120 = 20 m a lo largo del sondaje. Falta la geometría para estimar el espesor verdadero.'},
+      {prompt:'Which question would help you estimate true thickness?',options:['What is the sample colour?','Who named the hole?','At what angle did the hole intersect the zone?'],answer:2,why:'La relación angular entre el sondaje y la zona permite interpretar la longitud interceptada.'}
+    ],
+    sound:'Decimales y unidades',soundTip:'Lee cada cifra después del punto por separado. Repite el resultado completo para que el oyente pueda anotarlo.',sounds:['zero point eight five percent copper','one hundred and twenty metres'],
+    pattern:'From, to y over',patternTip:'From y to indican los extremos del intervalo. Over introduce su longitud.',patternExample:'From 120 to 140 metres, the hole returned 0.85% copper over 20 metres.',
+    task:'Redacta dos frases para exploración. Incluye ley, longitud perforada y la limitación geométrica.',model:'DDH-12 intersected 20 metres grading 0.85% copper from 120 metres downhole. True thickness is unknown.',checks:['Incluí la ley y su unidad.','Indiqué la longitud a lo largo del sondaje.','Mencioné el espesor verdadero.']
+  },
+  3: {
+    title:'Open-pit shift handover', document:'Dispatch log · North pit',
+    goal:'Entrega el turno de acarreo con ubicación, tonelaje y una consulta pendiente.',
+    headers:['Item','Day shift'],rows:[['Source','Bench 12'],['Destination','North stockpile'],['Ore hauled / plan','1,350 t / 1,500 t'],['Truck T-04','Returned to service at 17:50']],
+    decisions:[
+      {prompt:'What belongs in the handover?',options:['Ore haulage was 150 tonnes below plan.','Ore haulage exceeded the plan by 150 tonnes.','1,500 tonnes reached the stockpile.'],answer:0,why:'Se transportaron 1.350 t frente a 1.500 t planificadas. La diferencia fue de 150 t por debajo de lo previsto.'},
+      {prompt:'Listen to the call. Which time should you log?',audio:'Dispatch to night shift. Truck T zero four returned at seventeen fifty. Please confirm.',transcript:'Truck T-04 returned at seventeen fifty.',options:['17:15','17:05','17:50'],answer:2,why:'Fifty corresponde a 50. Para confirmar por radio usa “Did you say one seven five zero?”'},
+      {prompt:'The log gives a return time only. What do you ask maintenance?',options:['Why did all the trucks stop?','When did T-04 go out of service?','Who approved the new stockpile?'],answer:1,why:'Para calcular la duración falta la hora inicial. El registro tampoco atribuye el déficit de tonelaje al camión.'}
+    ],
+    sound:'Fifteen y fifty por radio',soundTip:'Al pronunciar los números aislados, contrasta fif-TEEN y FIF-ty. Escucha también la /n/ final de fifteen. Si hay ruido, confirma cifra por cifra.',sounds:['fifteen','fifty','Did you say one seven five zero?'],
+    pattern:'Origen, destino y diferencia',patternTip:'Usa from para el origen, to para el destino y below plan para una cantidad inferior a la programada.',patternExample:'We hauled ore from Bench 12 to the north stockpile.',
+    task:'Entrega el turno al despachador entrante. Incluye ruta, diferencia con el plan y una pregunta sobre T-04.',model:'We hauled 1,350 tonnes from Bench 12 to the north stockpile, 150 tonnes below plan. T-04 returned at 17:50. When did it go out of service?',checks:['Comuniqué origen y destino.','Cuantifiqué la diferencia con el plan.','Solicité la hora que falta.']
+  },
+  4: {
+    title:'A drop in copper recovery', document:'Flotation shift report · Line 2',
+    goal:'Compara resultados de flotación y pide el dato que ayudaría a investigarlos.',
+    headers:['Indicator','Day','Night'],rows:[['Feed rate','200 t/h','200 t/h'],['Feed grade','0.80% Cu','0.80% Cu'],['Copper recovery','90%','87%']],note:'The grind-size result for the night shift is pending.',
+    decisions:[
+      {prompt:'How did recovery change?',options:['It fell by 87 percentage points.','It fell by three percentage points.','It fell to three percent.'],answer:1,why:'90% − 87% = 3 puntos porcentuales. La caída relativa respecto al 90% inicial es de aproximadamente 3,3%.'},
+      {prompt:'Which claim is supported by the shift report?',options:['Coarser grinding caused the drop.','Feed grade decreased overnight.','Recovery fell while feed rate and grade stayed the same.'],answer:2,why:'La tabla permite comparar los indicadores. El resultado de granulometría aún está pendiente.'},
+      {prompt:'Which question follows up on the missing result?',options:['Is the night-shift grind-size result available?','Why did feed tonnage double?','When did the crusher stop?'],answer:0,why:'La pregunta solicita un dato concreto sin asumir una causa.'}
+    ],
+    sound:'Vocales /ɪ/ y /iː/',soundTip:'Compara la vocal relajada de mill con la vocal más cerrada de meal. Practica después las palabras de planta mill y feed dentro de la frase.',sounds:['mill','meal','Check the mill feed.'],
+    pattern:'Fell from, fell to, fell by',patternTip:'From introduce el valor inicial, to el final y by la magnitud del cambio.',patternExample:'Recovery fell from 90% to 87%, a drop of three percentage points.',
+    task:'Prepara un informe breve de planta. Compara la recuperación, cita un dato estable y solicita el resultado pendiente.',model:'Copper recovery fell from 90% to 87%. Feed grade held at 0.80% copper. Could you confirm the night-shift grind size?',checks:['Di ambos valores de recuperación.','Identifiqué un indicador estable.','Pedí el dato pendiente sin atribuir una causa.']
+  }
+};
+function audioButton(words, label = words) {
+  return hasTTS ? `<button type="button" class="audio btn small" data-say="${esc(words)}">▶ ${esc(label)}</button>` : '';
+}
+function showCase() {
+  const item = fieldCases[unit];
+  stage.innerHTML = `<div class="label">Caso de campo · Tema ${unit}</div>
+    <h2 lang="en">${esc(item.title)}</h2><p>${esc(item.goal)}</p>
+    <div class="rgrid"><article class="passage case-sheet"><h3 lang="en">${esc(item.document)}</h3>
+    <table lang="en"><thead><tr>${item.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${item.rows.map(row=>`<tr>${row.map((cell,i)=>i===0?`<th scope="row">${esc(cell)}</th>`:`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    ${item.note?`<p lang="en">${esc(item.note)}</p>`:''}
+    <details><summary>${esc(item.sound)}</summary><p>${esc(item.soundTip)}</p><div class="row">${item.sounds.map(s=>audioButton(s)||`<em lang="en">${esc(s)}</em>`).join(' ')}</div></details>
+    <details><summary>${esc(item.pattern)}</summary><p>${esc(item.patternTip)}</p><p lang="en"><i>${esc(item.patternExample)}</i></p></details></article>
+    <div class="exs"><h3>Decisiones de turno</h3>
+    ${item.decisions.map((q,i)=>`<section class="q"><p lang="en"><b>${esc(q.prompt)}</b></p>${q.audio?`${audioButton(q.audio,'Escuchar llamada')}<details ${hasTTS?'':'open'}><summary>Transcripción</summary><p lang="en">${esc(q.transcript)}</p></details>`:''}
+      <div class="case-options">${q.options.map((o,j)=>`<button type="button" lang="en" class="opt" data-case-question="${i}" data-choice="${j}">${esc(o)}</button>`).join('')}</div>
+      <p class="case-feedback" role="status"></p></section>`).join('')}
+    <h3>Tu entrega de turno</h3><label for="case-report">${esc(item.task)}</label>
+    <textarea id="case-report" rows="3" lang="en" placeholder="Write your handover in English…"></textarea><p class="muted">También puedes decirlo en voz alta y comparar tu respuesta.</p>
+    <details><summary>Comparar con una respuesta modelo</summary><p lang="en">${esc(item.model)}</p>${audioButton(item.model,'Escuchar modelo')}
+    ${item.checks.map(c=>`<label class="case-check"><input type="checkbox"> ${esc(c)}</label>`).join('')}</details></div></div>`;
+  stage.querySelectorAll('[data-case-question]').forEach(button=>button.addEventListener('click',()=>{
+    const q=item.decisions[Number(button.dataset.caseQuestion)];
+    const correct=Number(button.dataset.choice)===q.answer;
+    const box=button.closest('.q');
+    button.classList.add(correct?'ok':'bad');
+    button.disabled=true;
+    if(correct) box.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+    box.querySelector('.case-feedback').textContent=correct?'Correcto. '+q.why:'Revisa el documento y vuelve a intentarlo. '+q.why;
+  }));
+}
+
+/* ================= NAV ================= */
+const MODES=[['case','Caso práctico','Comunicar en el trabajo'],['flash','Tarjetas','Aprender términos'],['reading','Reading','Comprensión técnica'],['writing','Writing','Traducir y completar'],['listening','Listening','Dictado y audio'],['speaking','Speaking','Pronunciación'],['visual','Diagramas','Identificar en esquemas'],['mixed','Mixto','Todo combinado'],['gloss','Glosario','Lista, audio y diagramas']];
+function renderNav(){$('#modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m[0]}" aria-pressed="${m[0]===mode}"><b>${m[1]}</b><span>${m[2]}</span></button>`).join('');
+$('#cats').innerHTML=['all',...UNITS[unit].cats,'rev'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${CCOL[c]?`<i style="background:${CCOL[c]}"></i>`:''}<span>${c==='rev'?'Repaso ('+URev().length+')':CATS[c]}</span></button>`).join('');
+$('#cats').style.display=['reading','case'].includes(mode)?'none':'';
+$('#size').parentElement.hidden=['reading','case','gloss'].includes(mode)}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;renderNav();start()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderNav();start()});
+
+/* ================= SESSION ================= */
+function pool(){if(cat==='rev')return URev();return cat==='all'?UT():T.filter(t=>t.cat===cat)}
+function pick(n,src){return shuf(src||pool()).sort((a,b)=>L(a)-L(b)).slice(0,n)}
+function distract(t,k,src){const base=src||UT(),same=shuf(base.filter(x=>x.id!==t.id&&x.cat===t.cat&&(!t.d||x.d!==t.d))),other=shuf(base.filter(x=>x.id!==t.id&&x.cat!==t.cat));return shuf([t,...[...same,...other].slice(0,k)]).map(x=>x.en)}
+function itemFor(type,t){
+if(type==='mc_def')return{type,t,prompt:'Which term matches this definition?',show:t.def,opts:distract(t,3),ans:t.en};
+if(type==='mc_es')return{type,t,prompt:'Choose the English term for:',show:t.es,opts:distract(t,3),ans:t.en};
+if(type==='listen_def')return{type,t,prompt:'Listen to the definition and choose the term.',audio:t.def,opts:distract(t,3),ans:t.en};
+if(type==='pic')return{type,t,prompt:'Which term does this diagram show?',opts:distract(t,3,PICS.filter(x=>UNITS[unit].cats.includes(x.cat))),ans:t.en};
+return{type,t}}
+function build(list){const n=+$('#size').value;
+if(mode==='visual'){const src=list?list.filter(t=>PICS.includes(t)):pick(n,PICS.filter(t=>pool().includes(t)));return src.map(t=>itemFor('pic',t))}
+const ts=list||pick(n);if(!ts.length)return[];
+const types={flash:['flash'],writing:['type_es','cloze'],listening:['listen_type','listen_def'],speaking:['speak'],mixed:['mc_def','pic','type_es','cloze','listen_type','mc_es','listen_def']}[mode];
+return ts.map((t,i)=>{let ty=types[i%types.length];if(ty==='pic'&&!PICS.includes(t))ty='mc_def';if((ty==='listen_type'||ty==='listen_def')&&!hasTTS)ty='mc_def';return itemFor(ty,t)})}
+function start(list){S=null;RS=null;if(mode==='case')return showCase();if(mode==='gloss')return gloss();if(mode==='reading')return readList();
+const items=build(list);if(!items.length){stage.innerHTML=`<h2>No hay ejercicios aquí</h2><p class="muted">${cat==='rev'?'No tienes errores pendientes de repaso. Buen trabajo.':'Elige otra categoría.'}</p>`;return}
+S={items,i:0,first:new Map(),wrong:new Set(),done:0,total:items.length,log:[],ok:0,bad:0,streak:0,bestStreak:0};show()}
+
+/* ================= RENDER ITEM ================= */
+const TYPN={flash:'Tarjeta',mc_def:'Vocabulario',mc_es:'Vocabulario',type_es:'Writing · traducción',cloze:'Writing · completar',listen_type:'Listening · dictado',listen_def:'Listening · definición',speak:'Speaking',pic:'Diagrama'};
+function progress(){const p=Math.round(100*S.done/S.total);return `<div class="label"><span>${TYPN[S.items[S.i]?.type]||''}${S.items[S.i]?.retry?' · repetición':''}</span><span>Ítem ${Math.min(S.i+1,S.total)} de ${S.total}</span></div>
+<div class="sbar"><i id="sbi" style="width:${p}%"></i><span id="sbt">${p}% completado</span></div>
+<div class="dotsrow" id="drow">${S.items.map((x,k)=>`<i class="${S.log[k]||(k===S.i?'now':'')}"></i>`).join('')}</div>
+<div class="kpis"><span class="kpi">Aciertos <b id="kOk">${S.ok}</b></span><span class="kpi">Errores <b id="kBad">${S.bad}</b></span><span class="kpi">Racha <b id="kSt">${S.streak}</b></span></div>`}
+function show(){const it=S.items[S.i];if(!it)return finish();const t=it.t;let h=progress(),side='';
+if(it.type==='flash'){h+=`<div class="split"><div><p class="muted" style="margin:8px 0 0">${CATS[t.cat]}</p><div class="big">${esc(t.en)}</div><div class="row"><button class="audio" data-say="${esc(t.en)}">▶ Escuchar</button></div>
+<div id="back" hidden style="margin-top:16px"><p class="mid" style="margin-bottom:6px"><b>${esc(t.es)}</b></p><p style="margin:0 0 8px">${esc(t.def)}</p><p class="ex" style="margin:0">“${esc(t.ex)}” <button class="audio btn small" data-say="${esc(t.ex)}">▶</button></p></div>
+<div class="row" style="margin-top:18px" id="fa"><button class="btn" id="reveal">Mostrar significado</button></div></div><div id="fpl" hidden>${plate(t)}</div></div>`}
+else if(it.opts){const pic=it.type==='pic';
+h+=`<div class="${pic?'split':''}"><div><p class="prompt">${esc(it.prompt)}</p>${it.show?`<p class="mid">${esc(it.show)}</p>`:''}${it.audio?`<p><button class="audio" data-say="${esc(it.audio)}">▶ Escuchar de nuevo</button></p>`:''}
+<div class="opts">${it.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>${pic?`<div id="picbox">${plate(t,true)}</div>`:''}</div>`}
+else if(['type_es','cloze','listen_type'].includes(it.type)){
+const pr=it.type==='type_es'?`Write the English term for <b>${esc(t.es)}</b>`:it.type==='cloze'?'Complete the sentence with the missing term.':'Listen and write the term you hear.';
+const re=new RegExp('\\b'+t.en.replace(/[.*+?^${}()|[\]\\\/-]/g,'\\$&')+'\\b','i');
+const body=it.type==='cloze'?`<p class="mid">${esc(t.ex.replace(re,'_____'))}</p><p class="muted">Pista: ${esc(t.es)} · ${t.en.length} caracteres</p>`:it.type==='listen_type'?`<p><button class="audio" data-say="${esc(t.en)}">▶ Escuchar</button> <button class="audio" data-say="${esc(t.ex)}">▶ En una frase</button></p>`:`<p class="muted">${esc(t.def)}</p>`;
+h+=`<p class="prompt">${pr}</p>${body}<form id="tf"><input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe en inglés"><div class="row" style="margin-top:12px"><button class="btn">Comprobar</button><button type="button" class="btn ghost" id="idk">No lo sé</button></div></form>`}
+else if(it.type==='speak'){h+=`<div class="split"><div><p class="prompt">Say the English term for:</p><div class="big" style="font-size:28px">${esc(t.es)}</div><p class="muted">${esc(t.def)}</p>
+<div class="row" style="gap:16px;margin-top:10px">${SR?'<button class="mic" id="mic">Hablar</button>':''}<div><button class="audio" data-say="${esc(t.en)}">▶ Escuchar modelo</button><p class="muted" id="heard" style="margin:8px 0 0">${SR?'Pulsa «Hablar» y di el término.':'Escucha el modelo, repítelo en voz alta y autoevalúate.'}</p></div></div>
+<div class="row" style="margin-top:16px" id="selfrate">${SR?'':'<button class="btn" id="showAns">Ver respuesta</button>'}</div></div>${plate(t,true)}</div>`}
+h+='<div class="fb" id="fb"></div><div class="row" style="margin-top:14px" id="nx"></div>';
+stage.innerHTML=h;
+if(it.type==='listen_type'||it.type==='listen_def')say(it.type==='listen_type'?t.en:it.audio);
+const ti=$('#ti');if(ti)ti.focus({preventScroll:true})}
+
+const info=t=>t?`${esc(t.en)} = ${esc(t.es)}. “${esc(t.ex)}”`:'';
+function result(good,msg,note){const it=S.items[S.i],key=it.t.id+it.type;
+if(!S.first.has(key))S.first.set(key,good);bump(it.t,good);S.log[S.i]=good?'ok':'bad';
+if(good){S.ok++;S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak)}else{S.bad++;S.streak=0;S.wrong.add(it.t.id);if((it.retry||0)<2){S.items.push({...it,retry:(it.retry||0)+1});S.total++}}
+S.done++;const fb=$('#fb');fb.className='fb '+(good?'ok':'bad');fb.innerHTML=msg+(note?`<small>${note}</small>`:'');
+stage.querySelectorAll('.opt,#tf button,#ti,#mic').forEach(b=>b.disabled=true);
+const pb=$('#picbox .plate');if(pb)pb.classList.remove('hidekey');stage.querySelectorAll('.split .plate.hidekey').forEach(p=>p.classList.remove('hidekey'));
+$('#nx').innerHTML=`<button class="btn" id="next">${S.i+1<S.items.length?'Siguiente':'Ver resultados'}</button> <button class="audio" data-say="${esc(it.t.en)}">▶ ${esc(it.t.en)}</button>`;
+$('#next').focus({preventScroll:true});const p=Math.round(100*S.done/S.total);$('#sbi').style.width=p+'%';$('#sbt').textContent=p+'% completado';
+$('#drow').innerHTML=S.items.map((x,k)=>`<i class="${S.log[k]||''}"></i>`).join('');$('#kOk').textContent=S.ok;$('#kBad').textContent=S.bad;$('#kSt').textContent=S.streak}
+
+stage.addEventListener('click',e=>{const el=e.target;
+const sv=el.closest('[data-say]');if(sv){say(sv.dataset.say);return}
+if(el.classList.contains('term')){const w=el.dataset.w,t=byEn[w];say(w);if(t&&!el.nextElementSibling?.classList.contains('tip'))el.insertAdjacentHTML('afterend',`<span class="tip">${esc(t.es)}</span>`);return}
+if(RS)return readClick(el);
+const rc=el.closest('[data-r]');if(rc){openReading(+rc.dataset.r);return}
+if(!S)return;const it=S.items[S.i];
+if(el.id==='next'){S.i++;show();return}
+if(el.id==='reveal'){$('#back').hidden=false;const f=$('#fpl');if(f)f.hidden=false;$('#fa').innerHTML='<button class="btn" id="knew">Lo sabía</button><button class="btn ghost" id="didnt">No lo sabía</button>';say(it.t.en);return}
+if(el.id==='knew'){$('#fa').innerHTML='';result(true,'Bien. Sigue así.');return}
+if(el.id==='didnt'){$('#fa').innerHTML='';result(false,'Esta tarjeta volverá al final de la sesión.');return}
+const op=el.closest('.opt');if(op&&!op.disabled){const good=op.dataset.o===it.ans;op.classList.add(good?'ok':'bad');
+if(!good)stage.querySelectorAll('.opt').forEach(b=>{if(b.dataset.o===it.ans)b.classList.add('ok')});
+result(good,good?'¡Correcto!':'Incorrecto. La respuesta es <b>'+esc(it.ans)+'</b>.',info(it.t));return}
+if(el.id==='idk'){result(false,'La respuesta es <b>'+esc(it.t.en)+'</b>.',info(it.t));return}
+if(el.id==='mic'){listen(it);return}
+if(el.id==='showAns'){say(it.t.en);$('#selfrate').innerHTML=`<p style="margin:0 12px 0 0">Respuesta: <b>${esc(it.t.en)}</b></p><button class="btn" id="saidOk">Lo dije bien</button><button class="btn ghost" id="saidBad">Debo repetirlo</button>`;return}
+if(el.id==='saidOk'){$('#selfrate').innerHTML='';result(true,'¡Bien dicho!',info(it.t));return}
+if(el.id==='saidBad'){$('#selfrate').innerHTML='';result(false,'Escucha el modelo otra vez; volverá al final.',info(it.t));return}
+});
+stage.addEventListener('submit',e=>{e.preventDefault();if(RS)return gradeReading();const it=S.items[S.i],v=$('#ti').value;if(!v.trim())return;const m=match(v,it.t);
+result(m==='ok',m==='ok'?'¡Correcto!':m==='near'?'Casi. Revisa la ortografía: <b>'+esc(it.t.en)+'</b>':'Incorrecto. La respuesta es <b>'+esc(it.t.en)+'</b>.',info(it.t));if(m==='ok')say(it.t.en)});
+
+function listen(it){const mic=$('#mic'),heard=$('#heard');let r;try{r=new SR()}catch(e){return fallback()}
+r.lang=$('#accent').value;r.maxAlternatives=5;r.interimResults=false;mic.classList.add('on');mic.textContent='Escuchando';heard.textContent='Habla ahora…';
+r.onresult=ev=>{const alts=[...ev.results[0]].map(a=>a.transcript);const good=alts.some(a=>match(a,it.t)!=='bad');
+heard.innerHTML='Oí: «'+esc(alts[0])+'»';result(good,good?'El navegador reconoció el término.':'No coincidió con <b>'+esc(it.t.en)+'</b>. Escucha el modelo; volverá al final.',info(it.t))};
+r.onerror=ev=>{mic.classList.remove('on');mic.textContent='Hablar';if(['not-allowed','service-not-allowed','audio-capture'].includes(ev.error))fallback();else heard.textContent='No te escuché bien. Inténtalo otra vez.'};
+r.onend=()=>{mic.classList.remove('on');mic.textContent='Hablar'};try{r.start()}catch(e){fallback()}}
+function fallback(){const m=$('#mic');if(m)m.remove();$('#heard').textContent='El micrófono no está disponible en esta vista. Escucha el modelo, repítelo en voz alta y autoevalúate.';$('#selfrate').innerHTML='<button class="btn" id="showAns">Ver respuesta</button>'}
+
+const ring=(p,col='var(--cu)')=>`<div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${ringArc(p,34)}"/></svg><b>${p}%</b></div>`;
+function finish(){const firsts=[...S.first.values()],ok=firsts.filter(Boolean).length,n=firsts.length,p=n?Math.round(100*ok/n):0;
+const missed=[...S.wrong].map(id=>T[id]);
+stage.innerHTML=`<div class="label"><span>Resultados</span><span>${CATS[cat]}</span></div><h2>${p>=80?'Excelente sesión':p>=50?'Buen avance':'Sigue practicando'}</h2>
+<div class="score">${ring(p,p>=80?'var(--ok)':p>=50?'var(--cu)':'var(--bad)')}<div><b>Correctas al primer intento: ${ok} de ${n}</b><br><span class="muted">Mejor racha: ${S.bestStreak}. Los errores se repitieron dentro de la sesión.</span></div></div>
+${missed.length?`<h3 style="margin:18px 0 8px">Para repasar</h3><ul>${missed.map(t=>`<li><b>${esc(t.en)}</b> — ${esc(t.es)}</li>`).join('')}</ul>`:'<p>Sin errores. ¡Perfecto!</p>'}
+<div class="row" style="margin-top:18px">${missed.length?'<button class="btn cu" id="again">Repetir incorrectos</button>':''}<button class="btn ${missed.length?'ghost':''}" id="newS">Nueva sesión</button></div>`;
+const a=$('#again');if(a)a.onclick=()=>start(missed);$('#newS').onclick=()=>start()}
+
+/* ================= READING ================= */
+function readList(){stage.innerHTML=`<div class="label"><span>Reading</span><span>${UR().length} lecturas · 4 ejercicios cada una</span></div><h2 style="margin-bottom:6px">Elige una lectura</h2><p class="muted" style="margin:0 0 16px">Cada lectura trae comprensión, verdadero/falso, completar frases y emparejar términos, todo en una misma página.</p>
+<div class="rlist">${UR().map(r=>{const i=R.indexOf(r),b=best[i]||0;return `<button class="rcard" data-r="${i}">${plate({d:r.fig})}<span style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)"><i style="width:10px;height:10px;border-radius:50%;background:${CCOL[r.cat]}"></i>${CATS[r.cat]}</span><b style="font-size:17px">${esc(r.title)}</b><span class="muted">Mejor puntaje: ${b}%</span><span class="mini"><i style="width:${b}%"></i></span></button>`}).join('')}</div>`}
+function openReading(i){const r=R[i];RS={i,r,ans:{},credited:{},gapOrder:shuf(r.gap.items.map(g=>g[1][0]).concat(r.gap.extra)),
+mcOpts:r.mc.map(q=>shuf(q[1].map((o,k)=>[o,k]))),matchDefs:shuf(r.match.map(e=>byEn[e].def))};drawReading()}
+function qBox(id,inner){const st=RS.res?RS.res[id]:null;return `<div class="q ${st===true?'ok':st===false?'bad':''}" data-q="${id}">${inner}${st===false&&RS.show?`<span class="ans">${esc(RS.key[id])}</span>`:''}</div>`}
+function drawReading(){const r=RS.r,a=RS.ans,n=r.mc.length+r.tf.length+r.gap.items.length+r.match.length;
+const done=Object.keys(a).filter(k=>a[k]!==''&&a[k]!=null).length,pct=Math.round(100*done/n);
+RS.key={};r.mc.forEach((q,k)=>RS.key['mc'+k]=q[1][q[2]]);r.tf.forEach((q,k)=>RS.key['tf'+k]=q[1]?'True':'False');r.gap.items.forEach((g,k)=>RS.key['gap'+k]=g[1][0]);r.match.forEach((e,k)=>RS.key['ma'+k]=byEn[e].def);
+let h=`<div class="label"><span>Reading · ${CATS[r.cat]}</span><span><button class="btn ghost small" id="rback">← Todas las lecturas</button></span></div>
+<div class="sbar"><i style="width:${RS.res?RS.score:pct}%"></i><span>${RS.res?'Puntaje: '+RS.score+'%':'Respondidas: '+done+' de '+n}</span></div>
+<div class="rgrid"><article class="passage"><h2 style="font-size:22px;margin-bottom:12px">${esc(r.title)}</h2>${r.text.map((p,k)=>`<p>${esc(p).replace(/\[\[(.+?)\]\]/g,(m,w)=>`<button class="term" data-w="${w}">${w}</button>`)} <button class="audio btn small" data-say="${esc(p.replace(/\[\[|\]\]/g,''))}" aria-label="Leer párrafo">▶</button></p>`).join('')}${plate({d:r.fig},false,r.figcap)}<p class="muted" style="margin:10px 0 0">Toca un término resaltado para ver su traducción. ▶ lee el párrafo en voz alta.</p></article>
+<div class="exs"><h3><em>A</em>Comprehension</h3>${r.mc.map((q,k)=>qBox('mc'+k,`<p>${esc(q[0])}</p><div class="row">${RS.mcOpts[k].map(([o])=>`<button class="pill" data-a="mc${k}" data-v="${esc(o)}" aria-pressed="${a['mc'+k]===o}">${esc(o)}</button>`).join('')}</div>`)).join('')}
+<h3><em>B</em>True or false?</h3>${r.tf.map((q,k)=>qBox('tf'+k,`<p>${esc(q[0])}</p><div class="row">${['True','False'].map(o=>`<button class="pill" data-a="tf${k}" data-v="${o}" aria-pressed="${a['tf'+k]===o}">${o}</button>`).join('')}</div>`)).join('')}
+<h3><em>C</em>Complete the sentences</h3><div class="bank">${RS.gapOrder.map(w=>`<span>${esc(w)}</span>`).join('')}</div>${r.gap.items.map((g,k)=>{const parts=esc(g[0]).split('___');return qBox('gap'+k,`<p>${parts[0]}<input type="text" class="gapin" data-a="gap${k}" value="${esc(a['gap'+k]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta">${parts[1]||''}</p>`)}).join('')}
+<h3><em>D</em>Match each term with its definition</h3>${r.match.map((e,k)=>qBox('ma'+k,`<p><b>${esc(e)}</b> <button class="audio btn small" data-say="${esc(e)}">▶</button></p><select data-a="ma${k}" aria-label="Definición de ${esc(e)}"><option value="">Elige una definición…</option>${RS.matchDefs.map(d=>`<option ${a['ma'+k]===d?'selected':''}>${esc(d)}</option>`).join('')}</select>`)).join('')}
+<form id="rf" class="row" style="margin-top:16px"><button class="btn">Comprobar respuestas</button>${RS.res&&RS.score<100?'<button type="button" class="btn cu" id="rretry">Reintentar incorrectas</button><button type="button" class="btn ghost" id="rshow">Ver respuestas</button>':''}</form>
+${RS.res?`<div class="score">${ring(RS.score,RS.score>=80?'var(--ok)':RS.score>=50?'var(--cu)':'var(--bad)')}<div><b>${RS.score===100?'¡Lectura completada sin errores!':'Correctas: '+Object.values(RS.res).filter(Boolean).length+' de '+n}</b><br><span class="muted">${RS.score===100?'Prueba otra lectura.':'Las incorrectas están marcadas en rojo. Usa «Reintentar incorrectas» para volver a intentarlas.'}</span></div></div>`:''}
+</div></div>`;
+const y=window.scrollY;stage.innerHTML=h;window.scrollTo(0,y)}
+function readClick(el){if(el.id==='rback'){RS=null;return readList()}
+const pl=el.closest('.pill');if(pl){RS.ans[pl.dataset.a]=pl.dataset.v;if(RS.res)delete RS.res[pl.dataset.a];drawReading();return}
+if(el.id==='rretry'){for(const k in RS.res)if(!RS.res[k]){delete RS.ans[k];delete RS.res[k]}RS.show=false;drawReading();return}
+if(el.id==='rshow'){RS.show=true;drawReading()}}
+stage.addEventListener('change',e=>{if(!RS)return;const s=e.target.closest('select[data-a]');if(s){RS.ans[s.dataset.a]=s.value;if(RS.res)delete RS.res[s.dataset.a];drawReading()}});
+stage.addEventListener('input',e=>{if(!RS)return;const g=e.target.closest('.gapin');if(g)RS.ans[g.dataset.a]=g.value});
+function creditReading(key,term,correct,answered){
+  if(!term || !answered || RS.credited[key]===true || RS.credited[key]===correct)return;
+  RS.credited[key]=correct;
+  bump(term,correct);
+}
+function gradeReading(){const r=RS.r,a=RS.ans,res={};
+r.mc.forEach((q,k)=>res['mc'+k]=a['mc'+k]===q[1][q[2]]);
+r.tf.forEach((q,k)=>res['tf'+k]=a['tf'+k]===(q[1]?'True':'False'));
+r.gap.items.forEach((g,k)=>{res['gap'+k]=!!a['gap'+k]&&matchList(a['gap'+k],g[1])==='ok';const t=byEn[g[1][0]]||T.find(t=>g[1].includes(t.en));creditReading('gap'+k,t,res['gap'+k],a['gap'+k]?.trim())});
+r.match.forEach((e,k)=>{res['ma'+k]=a['ma'+k]===byEn[e].def;creditReading('ma'+k,byEn[e],res['ma'+k],a['ma'+k])});
+const vals=Object.values(res);RS.res=res;RS.score=Math.round(100*vals.filter(Boolean).length/vals.length);
+best[RS.i]=Math.max(best[RS.i]||0,RS.score);store.set('best',best);renderTop();drawReading()}
+
+/* ================= GLOSSARY ================= */
+function gloss(){const list=pool();stage.innerHTML=`<div class="label"><span>Glosario</span><span>${list.length} términos</span></div>
+<input type="text" id="gq" placeholder="Buscar en inglés o español" style="margin-bottom:12px"><div class="scroll"><table class="stack"><thead><tr><th>English</th><th>Español</th><th>Definition</th><th>Diagrama</th><th>Dominio</th></tr></thead><tbody id="gb"></tbody></table></div>`;
+const draw=()=>{const q=norm($('#gq').value);$('#gb').innerHTML=list.filter(t=>!q||norm(t.en+' '+t.es+' '+t.def).includes(q)).map(t=>{const l=Math.min(3,L(t));
+return `<tr><td><button class="audio btn small" data-say="${esc(t.en)}" aria-label="Escuchar">▶</button> <b>${esc(t.en)}</b></td><td>${esc(t.es)}</td><td>${esc(t.def)}<br><span class="ex">${esc(t.ex)}</span></td><td>${plate(t)}</td><td><span class="lvl">${[1,2,3].map(k=>`<i style="${k<=l?'background:'+CCOL[t.cat]+';border-color:'+CCOL[t.cat]:''}"></i>`).join('')}</span></td></tr>`}).join('')};
+$('#gq').addEventListener('input',draw);draw()}
+
+$('#utabs').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;unit=+b.dataset.u;store.set('unit',unit);cat='all';renderNav();renderTop();start()});
+renderNav();renderTop();start();
+window.__geo={T,R,D,PICS,match};
+}
+</script>
+</body>
+</html>
