@@ -27,14 +27,6 @@ h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;marg
 h1{font-size:clamp(30px,5vw,46px)}h2{font-size:26px}h3{font-size:19px}
 .band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-header{background:linear-gradient(160deg,#0f3f45,#14555c 60%,#1b6a6c);color:#fff;position:relative;overflow:hidden}
-header svg.strata{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
-header .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:center}
-header p{margin:8px 0 0;color:#cfe6e3;max-width:56ch}
-.gauge{width:150px;height:150px;position:relative}
-.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
-.gauge .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.gauge b{font:600 34px/1 Literata,Georgia,serif}.gauge small{font-size:12px;color:#cfe6e3}
 .trays{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px;margin-top:6px}
 .tray .tt{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#e4f1ef}
 .tray .tt b{font-variant-numeric:tabular-nums}
@@ -42,14 +34,11 @@ header p{margin:8px 0 0;color:#cfe6e3;max-width:56ch}
 .cells i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.3);background:transparent}
 .legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#cfe6e3}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.4);display:inline-block}
-.utabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.utab{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:6px 14px;font-size:14px}.utab[aria-pressed=true]{background:#f0b46a;color:#1b1206;border-color:#f0b46a;font-weight:700}
 .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:#cfe6e3}.stats b{color:#fff}
 nav.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
 button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
 .mode{background:var(--pane);border:1px solid var(--line);color:var(--ink);padding:10px 12px;text-align:left}
-.mode b{display:block;font-size:16px}.mode span{font-size:13px;color:var(--mut)}
-.mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.mode[aria-pressed=true] span{color:#d4ecea}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{background:transparent;border:1px solid var(--line);color:var(--ink);padding:6px 14px;border-radius:22px;display:inline-flex;gap:8px;align-items:center}
 .chip i{width:10px;height:10px;border-radius:50%}
@@ -128,12 +117,9 @@ td .plate{width:120px;padding:3px}
 .settings{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:var(--mut)}
 .scroll{overflow-x:auto}
 @media(max-width:860px){.rgrid,.split{grid-template-columns:minmax(0,1fr)}.passage{position:static;max-height:none}}
-@media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}.gauge{width:120px;height:120px}
+@media(max-width:600px){
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}.stack td:empty{display:none}}
 
-.utabs{margin:14px 0 6px}.progress-details{grid-column:1/-1}
-.progress-details>summary{cursor:pointer;color:#e4f1ef;width:fit-content}
-.progress-details .legend{margin-top:10px}.case-options{display:grid;gap:6px}
 .case-sheet table{margin:16px 0;font-variant-numeric:tabular-nums}
 .case-sheet thead th{color:var(--ink);background:var(--tealbg)}
 .case-sheet tbody th{font-weight:600;color:var(--ink);font-size:inherit}
@@ -143,40 +129,145 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .case-feedback:empty{display:none}.case-check{display:block;margin:6px 0}
 #case-report{margin-top:8px;display:block;width:100%;padding:10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;resize:vertical}
 .skip-stage:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){header .wrap{gap:10px}.gauge{display:none}.band{padding:18px max(4vw,12px)}
-.utabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.utab{border-radius:9px;text-align:left}
-nav.modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mode{padding:8px 4px;text-align:center;overflow-wrap:anywhere}.mode span{display:none}
-.rlist{grid-template-columns:minmax(0,1fr)}.case-sheet{padding:12px}.case-sheet td,.case-sheet th{overflow-wrap:anywhere}}
+@media(max-width:600px){.rlist{grid-template-columns:minmax(0,1fr)}}
+/* The study desk: course navigation, source document and response area. */
+:root {
+  --bg: light-dark(#faf9f5, #172221);
+  --ink: light-dark(#1f302e, #f3f3e9);
+  --mut: light-dark(#52645e, #b3c4bc);
+  --pane: light-dark(#efeee7, #22332f);
+  --paper: light-dark(#fffefa, #1c2a28);
+  --line: light-dark(#c8cec4, #40554f);
+  --teal: light-dark(#145d54, #8fd9c5);
+  --teal2: light-dark(#104c44, #abe6d6);
+  --tealbg: light-dark(#deeee4, #263e36);
+  --copper: light-dark(#8a4a24, #f2b486);
+  --on-action: light-dark(#fff, #0f3028);
+}
+body { background:var(--bg); }
+.wrap { max-width:1360px; }
+.band { padding:0 max(3.5vw,20px); }
+.masthead { position:relative; isolation:isolate; overflow:hidden; background:#143c37; color:#fffdf1; }
+.masthead .wrap { position:relative; display:block; padding:24px 0 22px; }
+.masthead h1 { font-size:2.55rem; letter-spacing:-.035em; }
+.masthead p { margin:6px 0 0; max-width:58%; color:#d5e4da; font-size:1rem; }
+.mast-art { position:absolute; z-index:-1; right:0; top:0; height:100%; width:40%; }
+.unit-bar { background:var(--paper); border-bottom:1px solid var(--line); }
+.utabs { display:flex; margin:0 auto; gap:0 22px; }
+.utab { position:relative; border:0; border-radius:0; background:transparent; color:var(--mut); padding:14px 0; font-size:.94rem; }
+.utab[aria-pressed=true] { color:var(--teal2); background:transparent; font-weight:700; box-shadow:inset 0 -3px var(--teal); }
+.utab:hover { color:var(--ink); }
+.study-layout { display:grid; grid-template-columns:168px minmax(0,1fr); gap:clamp(24px,3.4vw,52px); padding:28px 0 50px; align-items:start; }
+.sidebar { position:sticky; top:14px; }
+.sidebar h2 { margin:2px 0 12px; font:700 1rem/1.4 "Hanken Grotesk",system-ui,sans-serif; }
+nav.modes { display:grid; grid-template-columns:1fr; gap:2px; }
+.mode { border:0; border-radius:5px; background:transparent; padding:8px 12px; text-align:left; color:var(--mut); }
+.mode b { font-size:.98rem; font-weight:500; }
+.mode:hover { background:var(--pane); }
+.mode[aria-pressed=true] { background:var(--tealbg); color:var(--teal2); }
+.mode[aria-pressed=true] b { font-weight:700; }
+.mobile-controls { display:none; }
+.session-tools { display:flex; align-items:baseline; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding:0 0 10px; margin:0 0 20px; }
+.session-tools details { flex:1 1 auto; }
+.session-tools details:last-child { text-align:right; }
+.session-tools summary { width:fit-content; cursor:pointer; color:var(--mut); font-size:.92rem; min-height:32px; align-content:center; }
+.session-tools details:last-child summary { margin-left:auto; }
+.session-tools details[open] { flex:1 1 100%; text-align:left; }
+.session-tools details[open]:last-child summary { margin-left:0; }
+.session-tools .settings { margin:8px 0; }
+.progress-content { margin:6px 0 8px; padding:18px; color:white; background:#193e38; border-radius:7px; }
+.progress-content progress { width:min(16rem,65%); margin-right:.6rem; accent-color:#92cbb7; vertical-align:middle; }
+.progress-content .stats { margin:8px 0 12px; }
+.progress-content .trays { grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); }
+.progress-content .legend { margin-top:8px; }
+#cats { margin:0 0 14px; }
+.card { border:0; padding:0; border-radius:0; box-shadow:none; background:transparent; }
+.case-title { font-size:clamp(2rem,3.2vw,3.25rem); line-height:1.08; letter-spacing:-.035em; }
+.case-goal { color:var(--mut); max-width:68ch; margin:9px 0 24px; font-size:1.05rem; }
+.case-layout { grid-template-columns:minmax(240px,.87fr) minmax(0,1.13fr); gap:clamp(18px,2.4vw,40px); }
+.case-sheet { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:clamp(16px,1.5vw,24px); }
+.case-sheet h3 { color:var(--copper); font-size:1.28rem; line-height:1.25; }
+.case-sheet table { margin:16px 0; font-size:.96rem; }
+.case-sheet th,.case-sheet td { padding:9px 6px; }
+.case-sheet thead th { background:var(--pane); color:var(--mut); }
+.case-sheet tbody th { color:var(--ink); min-width:6ch; }
+.exs h3 { font-size:1.45rem; margin-bottom:12px; }
+.case-layout .q { border:0; border-radius:0; border-bottom:1px solid var(--line); margin:0 0 18px; padding:0 0 16px; }
+.case-layout .q p b { font-weight:600; }
+.opt { border-radius:6px; background:var(--paper); padding:10px 14px; }
+.opt:hover:not(:disabled) { background:var(--tealbg); }
+.btn:not(.ghost):not(.cu):not(.audio),.mic,.pill[aria-pressed=true] { color:var(--on-action); }
+.case-feedback:not(:empty) { font-weight:600; }
+.case-options { display:grid; gap:6px; }
+.sbar i { background:var(--tealbg); box-shadow:inset 0 -3px var(--teal); }
+.skip-stage:focus { position:fixed; z-index:5; top:8px; left:8px; background:var(--paper); color:var(--ink); padding:10px; }
+:where(button,summary,a,select,textarea,input):focus-visible { outline:3px solid var(--copper); outline-offset:3px; }
+::selection { background:var(--tealbg); color:var(--teal2); }
+.study-note { margin:28px 0 0; padding-top:14px; border-top:1px solid var(--line); max-width:78ch; }
+@media(max-width:1080px) {
+  .case-layout { grid-template-columns:1fr; }
+  .case-sheet { position:static; max-height:none; }
+}
+@media(max-width:760px) {
+  .band { padding-inline:16px; }
+  .masthead .wrap { padding:18px 0; }
+  .masthead h1 { font-size:2rem; }
+  .masthead p { max-width:78%; font-size:.9rem; }
+  .mast-art { width:28%; opacity:.85; }
+  .unit-bar, .sidebar { display:none; }
+  .mobile-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .mobile-controls label { font-size:.83rem; font-weight:600; color:var(--mut); }
+  .mobile-controls select { width:100%; display:block; min-height:44px; margin-top:3px; background:var(--paper); color:var(--ink); }
+  .study-layout { display:block; padding:12px 0 32px; }
+  .session-tools { margin-bottom:16px; padding:0 0 6px; }
+  .case-title { font-size:2rem; }
+  .case-goal { margin-bottom:18px; }
+  .case-sheet table { font-size:.95rem; }
+  .q .pill { min-height:42px; }
+  .stack td { overflow-wrap:anywhere; }
+}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band">
-<svg class="strata" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2">
-<path d="M0 150 C200 40 380 40 600 150 S1000 260 1200 150"/><path d="M0 180 C200 70 380 70 600 180 S1000 290 1200 180"/><path d="M0 210 C200 100 380 100 600 210 S1000 320 1200 210"/><path d="M0 240 C200 130 380 130 600 240 S1000 350 1200 240"/><path d="M0 270 C200 160 380 160 600 270 S1000 380 1200 270"/>
-<path d="M820 0 L700 300" stroke-dasharray="10 6" stroke="#f0b46a"/></g></svg>
-<div class="wrap">
-<div><h1>Geo English Lab</h1><nav class="utabs" id="utabs" aria-label="Tema de estudio"></nav>
-<p id="usub">Inglés técnico para minería, geología y metalurgia.</p>
-<div class="stats"><span>Términos dominados: <b id="gMast">0</b></span><span>Pendientes de repaso: <b id="gRev">0</b></span><span>Lecturas completadas: <b id="gRead">0 / 3</b></span></div></div>
-<div class="gauge" aria-label="Dominio total"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="14"/><circle id="gArc" cx="60" cy="60" r="50" fill="none" stroke="#f0b46a" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 400"/></svg><div class="v"><b id="gPct">0%</b><small>dominio total</small></div></div>
-<details class="progress-details"><summary>Ver avance por categoría</summary><div class="trays" id="trays"></div>
-<div class="legend"><span><i></i>nuevo</span><span><i style="background:rgba(255,255,255,.3)"></i>visto</span><span><i style="background:rgba(255,255,255,.6)"></i>aprendiendo</span><span><i style="background:#fff"></i>dominado (color de la categoría)</span></div></details>
-</div>
+<a class="skip-stage" href="#stage">Ir al ejercicio</a>
+<header class="band masthead">
+  <svg class="mast-art" viewBox="0 0 520 110" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path fill="#25594e" d="M0 110C98 108 95 44 178 58S300 72 345 46L452 0H520V110Z"/>
+    <path fill="#477763" d="M72 110C122 89 133 58 182 71S285 96 347 63L478 0H520V110Z"/>
+    <path fill="#8eac8b" d="M133 110C186 83 203 117 263 107S358 72 405 51L520 0V110Z"/>
+    <path fill="#ca9869" d="M278 110C358 96 411 53 520 19V30C430 56 376 101 306 110Z"/>
+    <path fill="#2f6556" d="M346 110C391 97 454 62 520 48V110Z"/>
+    <path fill="none" stroke="#bee0ca" stroke-width="1" d="M79 107C128 84 138 61 183 75S283 99 351 65L489 0M350 108C411 87 472 59 520 51"/>
+  </svg>
+  <div class="wrap"><h1>Geo English Lab</h1><p>Inglés técnico para minería, geología y metalurgia</p></div>
 </header>
-
+<div class="band unit-bar"><nav class="wrap utabs" id="utabs" aria-label="Tema de estudio"></nav></div>
 <main class="band"><div class="wrap">
-<nav class="modes" id="modes" aria-label="Tipo de ejercicio"></nav>
-<div class="row" style="margin:16px 0 8px" id="cats"></div>
-<div class="settings" style="margin-bottom:18px">
+  <div class="mobile-controls">
+    <label>Tema<select id="unit-select"></select></label>
+    <label>Actividad<select id="mode-select"></select></label>
+  </div>
+  <div class="study-layout"><aside class="sidebar">
+    <h2 id="activities-title">Actividades</h2><nav class="modes" id="modes" aria-labelledby="activities-title"></nav>
+  </aside><div class="study-content">
+    <div class="session-tools">
+      <details><summary>Avance del tema</summary><div class="progress-content">
+        <progress id="topic-progress" max="100" value="0" aria-label="Dominio del tema"></progress><b id="gPct">0%</b>
+        <div class="stats"><span>Términos dominados: <b id="gMast">0</b></span><span>Pendientes de repaso: <b id="gRev">0</b></span><span>Lecturas completadas: <b id="gRead">0 / 3</b></span></div><div class="trays" id="trays"></div><div class="legend"><span><i></i>nuevo</span><span><i style="background:rgba(255,255,255,.3)"></i>visto</span><span><i style="background:rgba(255,255,255,.6)"></i>aprendiendo</span><span><i style="background:#fff"></i>dominado (color de la categoría)</span></div>
+      </div></details>
+      <details><summary>Ajustes de práctica</summary><div class="settings">
 <label>Acento <select id="accent"><option value="en-US">Estadounidense</option><option value="en-GB">Británico</option></select></label>
 <label>Velocidad <select id="rate"><option value="0.75">Lenta</option><option value="0.95" selected>Normal</option></select></label>
 <label>Ítems por sesión <select id="size"><option>6</option><option selected>10</option><option>15</option><option>20</option></select></label>
 </div>
-<a class="skip-stage" href="#stage">Ir al ejercicio</a>
+</details>
+    </div>
+    <div class="row" id="cats"></div>
 <section tabindex="-1" class="card" id="stage" aria-live="polite"></section>
-<p class="muted" style="margin-top:14px">Los ejercicios fallados vuelven al final de la sesión y quedan guardados en «Repaso». Los diagramas son esquemas didácticos dibujados para esta herramienta. El progreso se guarda en este navegador.</p>
-</div></main>
+<p class="muted study-note">Los ejercicios fallados vuelven al final de la sesión y quedan guardados en «Repaso». Los diagramas son esquemas didácticos dibujados para esta herramienta. El progreso se guarda en este navegador.</p>
+</div></div></div></main>
 
 <script>
 {
@@ -788,7 +879,13 @@ function bump(t,good){const v=L(t);lv[t.en]=good?Math.min(5,v+1):Math.max(0,v-1)
 if(good){if(lv[t.en]>=2)rev=rev.filter(e=>e!==t.en)}else if(!rev.includes(t.en))rev.push(t.en);store.set('lv',lv);store.set('rev',rev);renderTop()}
 function pct(list){return list.length?Math.round(100*list.reduce((s,t)=>s+Math.min(3,L(t)),0)/(3*list.length)):0}
 const ringArc=(p,r)=>`${(2*Math.PI*r*p/100).toFixed(1)} 400`;
-function renderTop(){$('#utabs').innerHTML=Object.keys(UNITS).map(u=>`<button class="utab" data-u="${u}" aria-pressed="${+u===unit}">Tema ${u} · ${UNITS[u].name}</button>`).join('');$('#usub').textContent='Inglés técnico para minería, geología y metalurgia. Tema '+unit+': '+UNITS[unit].name.toLowerCase()+'.';const p=pct(UT());$('#gArc').setAttribute('stroke-dasharray',ringArc(p,50));$('#gPct').textContent=p+'%';
+const unitLabels = {1:'Geología', 2:'Exploración mineral', 3:'Operación minera', 4:'Procesamiento y metalurgia'};
+function renderTop(){
+  $('#utabs').innerHTML=Object.keys(UNITS).map(u=>`<button class="utab" data-u="${u}" aria-pressed="${+u===unit}" title="${UNITS[u].name}">${unitLabels[u]}</button>`).join('');
+  $('#unit-select').value=unit;
+  const p=pct(UT());
+  $('#topic-progress').value=p;
+  $('#gPct').textContent=p+'%';
 $('#gMast').textContent=UT().filter(t=>L(t)>=3).length+' / '+UT().length;$('#gRev').textContent=URev().length;$('#gRead').textContent=UR().filter(r=>(best[R.indexOf(r)]||0)>=80).length+' / '+UR().length;
 $('#trays').innerHTML=UNITS[unit].cats.map(c=>{const ts=T.filter(t=>t.cat===c),q=pct(ts);return `<div class="tray"><div class="tt"><span>${CATS[c]} · ${ts.length} términos</span><b>${q}%</b></div><div class="cells">${ts.map(t=>{const l=Math.min(3,L(t));return `<i title="${esc(t.en)}" style="${l?`background:${l===3?CCOL[c]:'rgba(255,255,255,'+(l===1?.3:.6)+')'};border-color:${l===3?CCOL[c]:'rgba(255,255,255,.3)'}`:''}"></i>`}).join('')}</div></div>`}).join('');
 const ch=document.querySelector('[data-c=rev]');if(ch)ch.lastChild.textContent='Repaso ('+URev().length+')'}
@@ -851,9 +948,8 @@ function audioButton(words, label = words) {
 }
 function showCase() {
   const item = fieldCases[unit];
-  stage.innerHTML = `<div class="label">Caso de campo · Tema ${unit}</div>
-    <h2 lang="en">${esc(item.title)}</h2><p>${esc(item.goal)}</p>
-    <div class="rgrid"><article class="passage case-sheet"><h3 lang="en">${esc(item.document)}</h3>
+  stage.innerHTML = `<h2 class="case-title" lang="en">${esc(item.title)}</h2><p class="case-goal">${esc(item.goal)}</p>
+    <div class="rgrid case-layout"><article class="passage case-sheet"><h3 lang="en">${esc(item.document)}</h3>
     <table lang="en"><thead><tr>${item.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
     <tbody>${item.rows.map(row=>`<tr>${row.map((cell,i)=>i===0?`<th scope="row">${esc(cell)}</th>`:`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>
     ${item.note?`<p lang="en">${esc(item.note)}</p>`:''}
@@ -880,11 +976,14 @@ function showCase() {
 
 /* ================= NAV ================= */
 const MODES=[['case','Caso práctico','Comunicar en el trabajo'],['flash','Tarjetas','Aprender términos'],['reading','Reading','Comprensión técnica'],['writing','Writing','Traducir y completar'],['listening','Listening','Dictado y audio'],['speaking','Speaking','Pronunciación'],['visual','Diagramas','Identificar en esquemas'],['mixed','Mixto','Todo combinado'],['gloss','Glosario','Lista, audio y diagramas']];
-function renderNav(){$('#modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m[0]}" aria-pressed="${m[0]===mode}"><b>${m[1]}</b><span>${m[2]}</span></button>`).join('');
+function renderNav(){$('#modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m[0]}" aria-pressed="${m[0]===mode}"><b>${m[1]}</b></button>`).join('');
+$('#mode-select').value=mode;
 $('#cats').innerHTML=['all',...UNITS[unit].cats,'rev'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${CCOL[c]?`<i style="background:${CCOL[c]}"></i>`:''}<span>${c==='rev'?'Repaso ('+URev().length+')':CATS[c]}</span></button>`).join('');
 $('#cats').style.display=['reading','case'].includes(mode)?'none':'';
 $('#size').parentElement.hidden=['reading','case','gloss'].includes(mode)}
-$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;renderNav();start()});
+function chooseMode(value){mode=value;renderNav();start()}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)chooseMode(b.dataset.m)});
+$('#mode-select').addEventListener('change',e=>chooseMode(e.target.value));
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderNav();start()});
 
 /* ================= SESSION ================= */
@@ -1028,7 +1127,11 @@ const draw=()=>{const q=norm($('#gq').value);$('#gb').innerHTML=list.filter(t=>!
 return `<tr><td><button class="audio btn small" data-say="${esc(t.en)}" aria-label="Escuchar">▶</button> <b>${esc(t.en)}</b></td><td>${esc(t.es)}</td><td>${esc(t.def)}<br><span class="ex">${esc(t.ex)}</span></td><td>${plate(t)}</td><td><span class="lvl">${[1,2,3].map(k=>`<i style="${k<=l?'background:'+CCOL[t.cat]+';border-color:'+CCOL[t.cat]:''}"></i>`).join('')}</span></td></tr>`}).join('')};
 $('#gq').addEventListener('input',draw);draw()}
 
-$('#utabs').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;unit=+b.dataset.u;store.set('unit',unit);cat='all';renderNav();renderTop();start()});
+function chooseUnit(value){unit=+value;store.set('unit',unit);cat='all';renderNav();renderTop();start()}
+$('#utabs').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)chooseUnit(b.dataset.u)});
+$('#unit-select').addEventListener('change',e=>chooseUnit(e.target.value));
+for(const [id,label] of Object.entries(unitLabels)) $('#unit-select').add(new Option(id==='4'?'Metalurgia':label,id));
+for(const [id,label] of MODES) $('#mode-select').add(new Option(label,id));
 renderNav();renderTop();start();
 window.__geo={T,R,D,PICS,match};
 }
