@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revisión de contenido · Geo English Lab</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #1b1f24; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sum { font-weight: 600; padding: 10px 14px; border-radius: 6px; margin: 16px 0; }
+  .ok { background: #e3f3ea; color: #145a32; } .bad { background: #fbe7e4; color: #8a2417; }
+  h2 { font-size: 16px; margin: 24px 0 6px; }
+  li { margin: 2px 0; } code { font-size: 13px; }
+  table { border-collapse: collapse; } td, th { padding: 4px 12px 4px 0; text-align: left; }
+  td:not(:first-child), th:not(:first-child) { text-align: right; }
+</style>
+</head>
+<body>
+<h1>Revisión de contenido</h1>
+<p>Revisa <code>data/*.js</code> y <code>js/diagrams.js</code>. Vuelve a cargar esta página después de cada cambio.</p>
+<div id="out">Cargando…</div>
+<script>window.onerror = (m, src, line) => { document.getElementById('out').innerHTML =
+  `<p class="sum bad">Un archivo no se pudo leer: ${m} (${(src || '').split('/').pop()}, línea ${line}). Suele ser una coma o comilla de más o de menos.</p>`; };</script>
+<script src="data/units.js"></script>
+<script src="data/terms.js"></script>
+<script src="data/readings.js"></script>
+<script src="data/cases.js"></script>
+<script src="js/diagrams.js"></script>
+<script src="js/check.js"></script>
+<script>
+{
+  const out = document.getElementById('out');
+  if (out.textContent === 'Cargando…') {
+    const { errors, warnings, stats } = GEO.check();
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const list = (title, items) => items.length ? `<h2>${title} (${items.length})</h2><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
+    out.innerHTML =
+      `<p class="sum ${errors.length ? 'bad' : 'ok'}">${errors.length ? `${errors.length} error(es) que debes corregir` : 'Sin errores'} · ${warnings.length} aviso(s)</p>` +
+      list('Errores', errors) + list('Avisos', warnings) +
+      `<h2>Contenido</h2><p>${stats.terms} términos · ${stats.readings} lecturas · ${stats.cases} casos · ${stats.diagrams} diagramas</p>` +
+      `<table><tr><th>Tema</th><th>Términos</th><th>Lecturas</th><th>Casos</th></tr>${stats.perUnit.map(u =>
+        `<tr><td>${esc(u.label)}</td><td>${u.terms}</td><td>${u.readings}</td><td>${u.cases}</td></tr>`).join('')}</table>`;
+    document.title = (errors.length ? '✗ ' : '✓ ') + document.title;
+  }
+}
+</script>
+</body>
+</html>
